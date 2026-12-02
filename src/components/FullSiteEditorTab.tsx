@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -40,6 +40,10 @@ export function FullSiteEditorTab({
   const [newTechInputs, setNewTechInputs] = useState<Record<string, string>>(
     {}
   );
+
+  useEffect(() => {
+    setPasswordDraft(config.ownerPassword);
+  }, [config.ownerPassword]);
 
   const toggle = (key: AccordionKey) => {
     setOpenSection((prev) => (prev === key ? null : key));

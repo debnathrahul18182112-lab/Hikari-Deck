@@ -630,34 +630,78 @@ export default function App() {
           <div className="md:hidden border-t border-white/10 bg-obsidian-950/95 px-4 py-3 space-y-1">
             <a
               href="#apps"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                if (!visualEditMode) setMobileMenuOpen(false);
+              }}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              {config.brand.navAppStore}
+              <EditableText
+                value={config.brand.navAppStore}
+                enabled={visualEditMode}
+                onChange={(navAppStore) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navAppStore },
+                  }))
+                }
+              />
             </a>
             <a
               href="#tools"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                if (!visualEditMode) setMobileMenuOpen(false);
+              }}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              {config.brand.navOtherTools}
+              <EditableText
+                value={config.brand.navOtherTools}
+                enabled={visualEditMode}
+                onChange={(navOtherTools) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navOtherTools },
+                  }))
+                }
+              />
             </a>
             <a
               href="#stack"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                if (!visualEditMode) setMobileMenuOpen(false);
+              }}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              {config.brand.navTechStack}
+              <EditableText
+                value={config.brand.navTechStack}
+                enabled={visualEditMode}
+                onChange={(navTechStack) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navTechStack },
+                  }))
+                }
+              />
             </a>
             <button
               type="button"
               onClick={() => {
-                setMobileMenuOpen(false);
-                setPrivacyOpen(true);
+                if (!visualEditMode) {
+                  setMobileMenuOpen(false);
+                  setPrivacyOpen(true);
+                }
               }}
               className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white cursor-pointer"
             >
-              {config.brand.navPrivacy}
+              <EditableText
+                value={config.brand.navPrivacy}
+                enabled={visualEditMode}
+                onChange={(navPrivacy) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navPrivacy },
+                  }))
+                }
+              />
             </button>
             {canInstallPwa && (
               <button
