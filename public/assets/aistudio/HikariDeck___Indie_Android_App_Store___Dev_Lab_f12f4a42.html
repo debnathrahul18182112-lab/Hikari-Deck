@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HikariDeck — Indie Android App Store &amp; Dev Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#111115',
+              800: '#18181E',
+              700: '#23232C',
+            },
+            accent: {
+              indigo: '#6366F1',
+              soft: '#818CF8',
+              cyan: '#22D3EE',
+              pink: '#EC4899',
+              emerald: '#10B981',
+              amber: '#FBBF24',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style id="hikari-styles">
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-mesh {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.16) 0px, transparent 48%),
+        radial-gradient(at 85% 12%, rgba(34, 211, 238, 0.12) 0px, transparent 42%),
+        radial-gradient(at 50% 85%, rgba(236, 72, 153, 0.09) 0px, transparent 50%);
+    }
+
+    .glass-card {
+      background: rgba(17, 17, 21, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .app-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow: 0 18px 40px -18px rgba(99, 102, 241, 0.35);
+    }
+
+    .modal-backdrop {
+      background: rgba(5, 5, 8, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23232C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F4E;
+    }
+  </style>
+</head>
+<body class="bg-mesh min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Sticky Navigation -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" id="brandLogoBtn" class="flex items-center gap-2.5 group shrink-0 text-left focus:outline-none" title="HikariDeck">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <span class="font-display font-extrabold text-sm text-white tracking-tight">HD</span>
+        </div>
+        <span class="font-display font-extrabold text-lg tracking-tight">
+          <span class="text-zinc-100">Hikari</span><span class="text-cyan-400">Deck</span>
+        </span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-zinc-400">
+        <a href="#apps" class="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition">App Store</a>
+        <a href="#tools" class="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition">Other Tools</a>
+        <a href="#stack" class="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition">Tech Stack</a>
+        <button type="button" id="navPrivacyBtn" class="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition">Privacy Policy</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a id="headerGithubLink" href="https://github.com/debnathrahul18182112-lab" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs sm:text-sm font-medium text-zinc-100 transition">
+          <i data-lucide="github" class="w-4 h-4 text-indigo-400"></i>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu"
+                class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-obsidian-800 border border-white/10 text-zinc-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-950/95 px-4 py-3 space-y-1">
+      <a href="#apps" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">App Store</a>
+      <a href="#tools" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Other Tools</a>
+      <a href="#stack" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Tech Stack</a>
+      <button type="button" id="mobilePrivacyBtn" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Privacy Policy</button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <!-- Hero Section -->
+    <section class="pt-12 sm:pt-16 pb-12">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div id="heroBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="heroBadgeText">Indie Android Apps · Kotlin &amp; Jetpack Compose</span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+            Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-pink-400">HikariDeck</span>.
+          </h1>
+
+          <p id="heroSubtext" class="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
+            Fast, dark-themed native Android apps built with Kotlin and Jetpack Compose — from ad-free manga readers and trackers to neon music and video players. Download the latest signed APKs directly below.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#apps" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+              Download APKs
+            </a>
+            <a href="#tools" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-zinc-200 font-medium text-sm transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+              Explore Tools
+            </a>
+          </div>
+
+          <!-- Quick Facts Strip -->
+          <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <div id="statAppCount" class="font-display font-bold text-2xl text-white">5</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Native Android APKs</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl text-indigo-400">100%</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Kotlin &amp; Compose</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl text-cyan-400">CI/CD</div>
+              <div class="text-xs text-zinc-400 mt-0.5">GitHub Actions Builds</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl text-emerald-400">Free</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Direct Signed Releases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Store Section -->
+    <section id="apps" class="pt-4 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">App Store</h2>
+          <p class="text-sm text-zinc-400 mt-1">Tap any app for full features, release notes, and direct APK download.</p>
+        </div>
+
+        <button type="button" id="refreshReleasesBtn"
+                class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-medium text-zinc-200 transition">
+          <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span>Check Latest Releases</span>
+        </button>
+      </div>
+
+      <!-- Filter Bar + Search -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
+        <div id="categoryTabs" class="flex flex-wrap items-center gap-2"></div>
+
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="appSearchInput" type="text" placeholder="Search apps or features..."
+                 class="w-full pl-10 pr-4 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-400/70 transition" />
+        </div>
+      </div>
+
+      <!-- Release sync status banner -->
+      <div id="syncStatusBar" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-obsidian-900/90 border border-white/10 text-xs text-zinc-400 flex items-center justify-between gap-2">
+        <span id="syncStatusText">Checking latest GitHub Releases...</span>
+        <button type="button" id="dismissSyncBtn" class="text-zinc-500 hover:text-zinc-200">Dismiss</button>
+      </div>
+
+      <!-- Apps Grid -->
+      <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center">
+        <p class="text-zinc-300 font-medium">No apps match your search.</p>
+        <button type="button" id="resetFiltersBtn" class="mt-3 px-4 py-2 rounded-xl bg-indigo-500/20 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/30 transition">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Other Tools & Experiments -->
+    <section id="tools" class="pt-14 scroll-mt-20">
+      <div class="mb-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Other Tools &amp; Applets</h2>
+        <p class="text-sm text-zinc-400 mt-1">Web companions, browser extensions, and utility applets.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 text-xs font-semibold">Web + Firefox</span>
+              <i data-lucide="globe" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">MangaSync</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">Personal web app and Firefox extension for auto-syncing manga reading history using GitHub Pages and GitHub Gists.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/5 text-xs font-mono text-zinc-500">GitHub Pages · Gist Sync</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 text-xs font-semibold">Build Applet</span>
+              <i data-lucide="git-branch" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">GitSync App Builder</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">Helper applet created to streamline syncing app codebases and automated Android release workflows with GitHub.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/5 text-xs font-mono text-zinc-500">Workflow Utility</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 text-xs font-semibold">Utility Applet</span>
+              <i data-lucide="info" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">App Info Utility</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">Lightweight Android utility applet for inspecting installed app details, versions, and package metadata.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/5 text-xs font-mono text-zinc-500">Android Utility</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="pt-14 scroll-mt-20">
+      <div class="mb-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Tech Stack &amp; Workflow</h2>
+        <p class="text-sm text-zinc-400 mt-1">Technologies powering these native Android builds and release pipelines.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Native Android Core</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Kotlin</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Jetpack Compose</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Material 3</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Room Database</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Jetpack Media3 &amp; NextLib</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">DataStore &amp; Coil</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Credential Manager</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-cyan-400/15 flex items-center justify-center text-cyan-400">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Languages, APIs &amp; CI/CD</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">C Programming</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">GitHub Actions Auto-APK</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">R8 / ProGuard Shrinking</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">GitHub Gist &amp; Drive Sync</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">AniList GraphQL &amp; Jikan API</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">Gemini API</span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200">HTML / CSS / JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-zinc-300">Hikari<span class="text-cyan-400">Deck</span></span>
+        <span>·</span>
+        <span>Independent Android App Releases</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" id="footerPrivacyBtn" class="hover:text-zinc-200 transition">App Privacy Policy</button>
+        <a href="https://github.com/debnathrahul18182112-lab" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- App Detail Modal -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="p-6 border-b border-white/10 flex items-start justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="modalIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="modalTitle" class="font-display font-extrabold text-xl text-white"></h3>
+              <span id="modalVersion" class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-xs font-semibold"></span>
+            </div>
+            <p id="modalSubtitle" class="text-sm text-zinc-400 mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" id="closeAppModalBtn" aria-label="Close" class="p-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-zinc-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <p id="modalDescription" class="text-sm text-zinc-300 leading-relaxed"></p>
+
+        <!-- Package ID box -->
+        <div id="modalPkgWrap" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10">
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Package ID</div>
+            <div id="modalPkg" class="font-mono text-xs text-zinc-200 truncate mt-0.5"></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="shareAppBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs font-medium text-zinc-200 transition">
+              <i data-lucide="share-2" class="w-3.5 h-3.5 text-cyan-400"></i>
+              Share
+            </button>
+            <button type="button" id="copyPkgBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs font-medium text-zinc-200 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-400"></i>
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">Key Highlights</h4>
+          <ul id="modalFeatures" class="space-y-2 text-sm text-zinc-300"></ul>
+        </div>
+
+        <!-- Updates & Changelog History -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Updates &amp; Changelog</h4>
+            <span id="modalUpdatesCount" class="text-[11px] font-mono text-cyan-400"></span>
+          </div>
+          <div id="modalNotes" class="px-3.5 py-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-xs text-zinc-300 leading-relaxed whitespace-pre-line"></div>
+          <div id="modalReleaseHistory" class="mt-2.5 space-y-2"></div>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Built With</h4>
+          <div id="modalTech" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="p-5 border-t border-white/10 bg-obsidian-950/60 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="modalPrivacyLink" class="text-xs text-zinc-400 hover:text-indigo-300 transition underline underline-offset-4">View Privacy Policy</button>
+        <div class="flex items-center gap-2.5">
+          <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-zinc-200 transition">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+          </a>
+          <a id="modalDownloadLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span id="modalDownloadText">Download / Update APK</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg rounded-3xl overflow-hidden border border-white/15 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-white">App Privacy Policy</h3>
+        <button type="button" id="closePrivacyBtn" aria-label="Close" class="p-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-zinc-300 leading-relaxed">
+        <p>Apps published on <strong class="text-white">HikariDeck</strong> (including AKARI, AuraPlay, KomaTrack, KomaVault, and C Studio) are designed with an offline-first, privacy-respecting approach.</p>
+        <div>
+          <h4 class="font-semibold text-white mb-1">1. Local Data Storage</h4>
+          <p class="text-zinc-400">Reading lists, playback preferences, and local files stay on your device using Android Room Database and DataStore.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-1">2. Optional Cloud Sync</h4>
+          <p class="text-zinc-400">When you voluntarily enable Google Drive (appDataFolder) or Private GitHub Gist sync, your backup data is stored solely inside your own personal cloud account. No personal data is sold or shared with third-party ad networks.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-1">3. Contact</h4>
+          <p class="text-zinc-400">For support or privacy questions, open an issue on the respective GitHub repository under <span class="font-mono text-indigo-300">debnathrahul18182112-lab</span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Owner PIN Gate Modal -->
+  <div id="ownerPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-sm rounded-3xl overflow-hidden border border-indigo-400/30 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-cyan-400"></i>
+          <h3 class="font-display font-bold text-base text-white">Owner Access</h3>
+        </div>
+        <button type="button" id="closePinBtn" aria-label="Close" class="p-1.5 rounded-lg bg-obsidian-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-zinc-400">Enter your Owner PIN to edit apps, text, or publish updates. (Default PIN: <span class="font-mono text-cyan-300">1818</span>)</p>
+      <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Enter PIN..."
+             class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white font-mono focus:outline-none focus:border-cyan-400" />
+      <p id="pinErrorMsg" class="hidden text-xs text-pink-400">Incorrect PIN. Try again.</p>
+      <button type="button" id="unlockOwnerBtn" class="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-sm font-semibold text-white transition">Unlock Owner Studio</button>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Studio Modal -->
+  <div id="ownerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-3xl rounded-3xl overflow-hidden border border-cyan-400/30 shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-obsidian-950/70">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded-md bg-cyan-400/15 text-cyan-300 font-mono text-[11px] font-semibold">OWNER STUDIO</span>
+          <h3 class="font-display font-bold text-lg text-white">Edit HikariDeck Live</h3>
+        </div>
+        <button type="button" id="closeOwnerBtn" aria-label="Close" class="p-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="px-5 pt-3 border-b border-white/10 flex flex-wrap gap-2 bg-obsidian-950/40">
+        <button type="button" data-owner-tab="apps" class="owner-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold bg-indigo-500 text-white">Manage APKs</button>
+        <button type="button" data-owner-tab="site" class="owner-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white">Site Text &amp; PIN</button>
+        <button type="button" data-owner-tab="publish" class="owner-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white">Export / Push to GitHub</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Tab 1: Manage APKs -->
+        <div id="ownerTabApps" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h4 class="text-sm font-semibold text-white">Your Apps</h4>
+            <div class="flex items-center gap-2.5">
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-zinc-300 cursor-pointer">
+                <input id="autoDiscoverToggle" type="checkbox" class="accent-cyan-400 rounded" />
+                <span>Auto-Discover New APKs</span>
+              </label>
+              <button type="button" id="newAppFormBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Add New App
+              </button>
+            </div>
+          </div>
+
+          <div id="ownerAppsList" class="space-y-2"></div>
+
+          <!-- App Editor Form -->
+          <form id="ownerAppForm" class="hidden p-4 rounded-2xl bg-obsidian-950/90 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <h5 id="appFormHeading" class="text-xs font-bold uppercase tracking-wider text-cyan-300">Edit App</h5>
+              <button type="button" id="cancelAppFormBtn" class="text-xs text-zinc-400 hover:text-white">Cancel</button>
+            </div>
+            <input type="hidden" id="editAppIndex" value="-1" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">App Name *</label>
+                <input id="fAppName" type="text" required class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Category *</label>
+                <select id="fAppCategory" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white">
+                  <option value="media">Media Players</option>
+                  <option value="manga">Manga Ecosystem</option>
+                  <option value="dev">Dev Tools</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Category Badge Label</label>
+                <input id="fAppCatLabel" type="text" placeholder="e.g. Music Player" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Version</label>
+                <input id="fAppVersion" type="text" placeholder="e.g. v1.0.0" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Package ID</label>
+                <input id="fAppPkg" type="text" placeholder="com.rahuldebnath.app" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">GitHub Repo (owner/repo)</label>
+                <input id="fAppRepo" type="text" placeholder="debnathrahul18182112-lab/MyApp" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Direct APK Download URL (optional override)</label>
+              <input id="fAppDirectUrl" type="url" placeholder="https://github.com/.../releases/latest/download/App-latest.apk" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Short Tagline *</label>
+              <input id="fAppTagline" type="text" required class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Full Description</label>
+              <textarea id="fAppDesc" rows="2" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Features (one per line)</label>
+                <textarea id="fAppFeatures" rows="3" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Tech Tags (comma separated)</label>
+                <input id="fAppTech" type="text" placeholder="Kotlin, Jetpack Compose, Room" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white mb-2" />
+                <label class="block text-[11px] text-zinc-400 mb-1">APK Size Label</label>
+                <input id="fAppSize" type="text" placeholder="e.g. 6.2 MB" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white transition">Save App</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Site Text & PIN -->
+        <div id="ownerTabSite" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Hero Top Badge</label>
+            <input id="sHeroBadge" type="text" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Hero Headline</label>
+            <input id="sHeroHeadline" type="text" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Hero Description</label>
+            <textarea id="sHeroSubtext" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Change Owner PIN</label>
+              <input id="sOwnerPin" type="text" inputmode="numeric" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white font-mono" />
+            </div>
+            <div class="flex items-end gap-2">
+              <button type="button" id="saveSiteSettingsBtn" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white transition">Apply Site Changes</button>
+              <button type="button" id="resetDefaultDataBtn" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-xs text-zinc-300 transition">Reset Local Edits</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Export / Push to GitHub -->
+        <div id="ownerTabPublish" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-obsidian-950 border border-white/10 space-y-3">
+            <h4 class="text-sm font-semibold text-white">Option A: Download Updated <span class="font-mono text-cyan-300">index.html</span></h4>
+            <p class="text-xs text-zinc-400">Generates a complete, standalone <span class="font-mono">index.html</span> with all your current edits baked in. Upload it to your GitHub Pages repo anytime.</p>
+            <button type="button" id="downloadSiteHtmlBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download Updated index.html
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-obsidian-950 border border-white/10 space-y-3">
+            <h4 class="text-sm font-semibold text-white">Option B: Push Directly to GitHub Pages</h4>
+            <p class="text-xs text-zinc-400">Save your repo &amp; GitHub PAT (stored only in your own browser) to publish live directly from this page.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">GitHub Repo (owner/repo)</label>
+                <input id="ghRepoInput" type="text" value="debnathrahul18182112-lab/debnathrahul18182112-lab.github.io" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">GitHub Token (repo contents write)</label>
+                <input id="ghTokenInput" type="password" placeholder="ghp_... (saved locally only)" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white font-mono" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" id="pushGithubBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-slate-950 transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                Push Update Live
+              </button>
+              <span id="pushStatusMsg" class="text-xs text-zinc-400"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-obsidian-800 border border-indigo-400/40 text-xs font-medium text-zinc-100 shadow-xl"></div>
+
+  <!-- Embedded Grounded Config (Updated automatically on export/push) -->
+  <script id="hikari-config" type="application/json">
+  {
+    "ownerPin": "1818",
+    "githubUser": "debnathrahul18182112-lab",
+    "autoDiscover": true,
+    "site": {
+      "badgeText": "Indie Android Apps · Kotlin & Jetpack Compose",
+      "headline": "Welcome to HikariDeck.",
+      "subtext": "Fast, dark-themed native Android apps built with Kotlin and Jetpack Compose — from ad-free manga readers and trackers to neon music and video players. Download the latest signed APKs directly below."
+    },
+    "apps": [
+      {
+        "id": "akari",
+        "name": "AKARI",
+        "formerName": "Formerly AURIS",
+        "category": "media",
+        "categoryLabel": "Music Player",
+        "version": "v2.7.0",
+        "apkSize": "5.89 MB",
+        "packageId": "com.rahul.auris",
+        "repo": "debnathrahul18182112-lab/AKARI-RELEASE",
+        "aliases": ["akari", "akari-release", "auris"],
+        "tagline": "Neon Midnight Android music player with JioSaavn-first streaming & YouTube Music sync.",
+        "description": "Built from scratch in Kotlin and Jetpack Compose with Material 3. Plays tracks via JioSaavn first for instant loading and falls back seamlessly to YouTube Music, complete with Google login history sync, Spotify link import, and a Parametric Equalizer.",
+        "gradient": "from-cyan-400 via-indigo-500 to-pink-500",
+        "badgeColor": "bg-pink-500/15 text-pink-300 border-pink-500/30",
+        "features": [
+          "JioSaavn-first playback with automatic YouTube Music fallback",
+          "YouTube Music Google account sign-in & Room history sync",
+          "Spotify track & playlist import bridge + local audio support",
+          "Neon Midnight glassmorphism theme, glowing waveform & Parametric EQ",
+          "Synced lyrics with Romanizer & auto-pause on Bluetooth disconnect"
+        ],
+        "releaseNotes": "v2.7.0 — R8/ProGuard minified build (5.89 MB), Neon Midnight UI polish, and GitHub Releases update overlay.",
+        "tech": ["Kotlin", "Jetpack Compose", "Material 3", "Room DB", "R8 Minified"],
+        "liveDownloadUrl": "https://github.com/debnathrahul18182112-lab/AKARI-RELEASE/releases/latest/download/AKARI-latest.apk"
+      },
+      {
+        "id": "auraplay",
+        "name": "AuraPlay",
+        "formerName": "",
+        "category": "media",
+        "categoryLabel": "Video Player",
+        "version": "Latest",
+        "apkSize": "Release APK",
+        "packageId": "com.rahul.auraplay",
+        "repo": "debnathrahul18182112-lab/AURA-PLAY-RELEASE",
+        "aliases": ["aura-play", "aura-play-release", "auraplay"],
+        "tagline": "Media3 & NextLib video player with 9 Glowy Themes and MX Player-style gestures.",
+        "description": "Powered by Jetpack Media3 and NextLib (FFmpeg, dav1d, libass) for smooth multi-format playback. Combines translucent glass controls with pro tools like 200% audio boost, A-B repeat, PiP, and instant Open With support from Telegram and File Managers.",
+        "gradient": "from-indigo-500 via-purple-500 to-cyan-400",
+        "badgeColor": "bg-cyan-400/15 text-cyan-300 border-cyan-400/30",
+        "features": [
+          "Jetpack Media3 + NextLib (FFmpeg, dav1d, libass subtitle support)",
+          "9 AKARI-inspired Glowy Themes with glass capsule dock & controls",
+          "MX Player-style gestures: Speed, A-B Repeat, Mirror/Flip & Video Enhance",
+          "Equalizer with 200% volume boost, Popup View, PiP & Background Play",
+          "Direct Telegram & File Manager Open With (ACTION_VIEW) support"
+        ],
+        "releaseNotes": "Signed release build hosted via AURA-PLAY-RELEASE with Media3 1.11.1 + NextLib.",
+        "tech": ["Kotlin", "Jetpack Compose", "Media3 1.11.1", "NextLib", "GitHub Actions"],
+        "liveDownloadUrl": "https://github.com/debnathrahul18182112-lab/AURA-PLAY-RELEASE/releases/latest/download/AuraPlay-latest.apk"
+      },
+      {
+        "id": "komatrack",
+        "name": "KomaTrack",
+        "formerName": "",
+        "category": "manga",
+        "categoryLabel": "Manga Tracker",
+        "version": "v1.2.2",
+        "apkSize": "18.92 MB",
+        "packageId": "com.rahul.komatrack",
+        "repo": "debnathrahul18182112-lab/KomaTrack",
+        "aliases": ["komatrack"],
+        "tagline": "Offline-first Manga, Manhwa & Manhua library tracker with Custom Tabs & Gist sync.",
+        "description": "Designed in dark obsidian Material 3 to keep your reading histories organized across custom library tabs. Automatically categorizes Manga, Manhwa, and Manhua using AniList GraphQL with Jikan fallback, and includes persistent signed in-app APK auto-updates.",
+        "gradient": "from-indigo-500 to-blue-500",
+        "badgeColor": "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+        "features": [
+          "Multiple Custom Library Tabs with CSV & JSON import/export",
+          "AniList GraphQL & Jikan API auto-categorization (Manga / Manhwa / Manhua)",
+          "Offline-first Room storage with cover caching & +1/-1 chapter controls",
+          "Optional Private GitHub Gist cloud backup & cross-device sync",
+          "In-app GitHub Releases updater with zero-secret persistent APK signing"
+        ],
+        "releaseNotes": "v1.2.2 — Custom Library Tabs, CSV/JSON import-export, and persistent zero-secret APK auto-updates.",
+        "tech": ["Kotlin", "Jetpack Compose", "Room DB", "AniList GraphQL", "GitHub Gist"],
+        "liveDownloadUrl": "https://github.com/debnathrahul18182112-lab/KomaTrack/releases/latest/download/KomaTrack-latest.apk"
+      },
+      {
+        "id": "komavault",
+        "name": "KomaVault",
+        "formerName": "",
+        "category": "manga",
+        "categoryLabel": "Manga Reader",
+        "version": "Latest",
+        "apkSize": "Release APK",
+        "packageId": "com.rahuldebnath.komavault",
+        "repo": "debnathrahul18182112-lab/KomaVault",
+        "aliases": ["komavault"],
+        "tagline": "Ad-free in-app web manga reader, offline CBZ/CBR/PDF reader & 1-tap Google sync.",
+        "description": "Combines a universal ad-shielded in-app web reader with a full offline comic/manga reader for CBZ, CBR, ZIP, PDF, and image folders. Supports Webtoon, RTL Manga, and LTR Comic modes plus 1-tap Google account sign-in with Drive sync.",
+        "gradient": "from-emerald-500 via-indigo-500 to-indigo-600",
+        "badgeColor": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        "features": [
+          "Universal ad-free in-app web reader with 3-layer ad/popup/redirect shield",
+          "Offline reader for .cbz, .cbr, .zip, .pdf & local image folders",
+          "Webtoon vertical scroll, RTL Manga & LTR Comic reading modes",
+          "1-tap Google Account sign-in via Credential Manager & Drive appDataFolder sync",
+          "Private GitHub Gist & local JSON backup + built-in release updater"
+        ],
+        "releaseNotes": "Initial public release pipeline with ad-shield web reader, offline CBZ/CBR/PDF engine & 1-tap Google sync.",
+        "tech": ["Kotlin", "Jetpack Compose", "Room", "Coil", "Credential Manager"],
+        "liveDownloadUrl": "https://github.com/debnathrahul18182112-lab/KomaVault/releases/latest/download/KomaVault-latest.apk"
+      },
+      {
+        "id": "cstudio",
+        "name": "C Studio",
+        "formerName": "",
+        "category": "dev",
+        "categoryLabel": "C IDE & Compiler",
+        "version": "Active",
+        "apkSize": "Android APK",
+        "packageId": "Online GCC IDE",
+        "repo": "debnathrahul18182112-lab/C-compiler-",
+        "aliases": ["c-compiler-", "c-studio", "c-studio-release", "cstudio"],
+        "tagline": "Native Android C Programming IDE with real-time online GCC compiler & Gemini AI helper.",
+        "description": "Built for college C programming assignments on the go. Compiles code in real time via the Wandbox GCC API and is actively evolving with IDE-style code autocomplete and line-by-line Gemini API error fixing.",
+        "gradient": "from-amber-500 via-orange-500 to-pink-500",
+        "badgeColor": "bg-amber-400/15 text-amber-300 border-amber-400/30",
+        "features": [
+          "Real-time online C compilation powered by Wandbox GCC API (gcc-head)",
+          "Clean mobile code editor built in Kotlin & Jetpack Compose",
+          "Context-aware code autocomplete popup powered by Gemini API",
+          "Line-by-line GCC error highlighting with AI Error Fixer workflow",
+          "Tailored for fast college C programming lab assignments"
+        ],
+        "releaseNotes": "Powered by Wandbox GCC API with active Gemini API autocomplete & error fixer updates.",
+        "tech": ["Kotlin", "Jetpack Compose", "Wandbox GCC API", "Gemini API"],
+        "liveDownloadUrl": "https://github.com/debnathrahul18182112-lab/C-compiler-/releases/latest/download/C-Studio-latest.apk"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const CATEGORY_ICONS = {
+      media: '<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+      manga: '<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      dev: '<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+    };
+
+    const CATEGORY_STYLES = {
+      media: { gradient: 'from-cyan-400 via-indigo-500 to-pink-500', badgeColor: 'bg-cyan-400/15 text-cyan-300 border-cyan-400/30' },
+      manga: { gradient: 'from-emerald-500 via-indigo-500 to-indigo-600', badgeColor: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
+      dev: { gradient: 'from-amber-500 via-orange-500 to-pink-500', badgeColor: 'bg-amber-400/15 text-amber-300 border-amber-400/30' }
+    };
+
+    const STORAGE_KEY = 'hikarideck_owner_config_v1';
+    const GH_TOKEN_KEY = 'hikarideck_gh_token_v1';
+    const DEFAULT_CONFIG = JSON.parse(document.getElementById('hikari-config').textContent);
+
+    let CONFIG = loadConfig();
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeModalApp = null;
+    let toastTimer = null;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.apps)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveLocalConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied!')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label + ' copied!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderSiteHero() {
+      document.getElementById('heroBadgeText').textContent = CONFIG.site.badgeText;
+      const headline = CONFIG.site.headline || 'Welcome to HikariDeck.';
+      if (headline.includes('HikariDeck')) {
+        const parts = headline.split('HikariDeck');
+        document.getElementById('heroHeadline').innerHTML =
+          escapeHtml(parts[0]) +
+          '<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-pink-400">HikariDeck</span>' +
+          escapeHtml(parts.slice(1).join('HikariDeck'));
+      } else {
+        document.getElementById('heroHeadline').textContent = headline;
+      }
+      document.getElementById('heroSubtext').textContent = CONFIG.site.subtext;
+      document.getElementById('statAppCount').textContent = String(getAllDisplayApps().length);
+    }
+
+    function renderCategoryTabs() {
+      const allApps = getAllDisplayApps();
+      const counts = {
+        all: allApps.length,
+        media: allApps.filter(a => a.category === 'media').length,
+        manga: allApps.filter(a => a.category === 'manga').length,
+        dev: allApps.filter(a => a.category === 'dev').length
+      };
+      const tabs = [
+        { id: 'all', label: `All Apps (${counts.all})` },
+        { id: 'media', label: `Media Players (${counts.media})` },
+        { id: 'manga', label: `Manga Ecosystem (${counts.manga})` },
+        { id: 'dev', label: `Dev Tools (${counts.dev})` }
+      ];
+      document.getElementById('categoryTabs').innerHTML = tabs.map(t => {
+        const cls = activeCategory === t.id
+          ? 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-indigo-500 text-white'
+          : 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-obsidian-800 text-zinc-300 hover:bg-obsidian-700 border border-white/10';
+        return `<button type="button" data-category="${t.id}" class="${cls}">${t.label}</button>`;
+      }).join('');
+    }
+
+    function renderApps() {
+      renderSiteHero();
+      renderCategoryTabs();
+      const grid = document.getElementById('appsGrid');
+      const empty = document.getElementById('emptyState');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = getAllDisplayApps().filter(app => {
+        const matchesCat = activeCategory === 'all' || app.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [app.name, app.categoryLabel, app.tagline, app.packageId, ...(app.tech || []), ...(app.features || [])].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(app => {
+        const style = CATEGORY_STYLES[app.category] || CATEGORY_STYLES.dev;
+        const grad = app.gradient || style.gradient;
+        const badge = app.badgeColor || style.badgeColor;
+        const iconSvg = CATEGORY_ICONS[app.category] || CATEGORY_ICONS.dev;
+        const releaseUrl = app.liveDownloadUrl || (app.repo ? `https://github.com/${app.repo}/releases/latest` : 'https://github.com/debnathrahul18182112-lab');
+        const downloadLabel = app.liveDownloadUrl ? 'Direct APK' : (app.repo ? 'Releases' : 'GitHub');
+
+        return `
+          <article class="app-card glass-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer" data-app-id="${escapeHtml(app.id)}">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center shadow-lg shrink-0">
+                    ${iconSvg}
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white leading-tight">${escapeHtml(app.name)}</h3>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${badge}">${escapeHtml(app.categoryLabel || app.category)}</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-white/10 font-mono text-[11px] text-zinc-300 shrink-0">${escapeHtml(app.version || 'Latest')}</span>
+              </div>
+
+              <p class="text-sm text-zinc-300 leading-relaxed">${escapeHtml(app.tagline)}</p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${(app.tech || []).slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[11px] text-zinc-400">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-zinc-500 truncate">${escapeHtml(app.apkSize || 'Android APK')}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" class="details-btn px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs font-medium text-zinc-200 transition" data-app-id="${escapeHtml(app.id)}">Details</button>
+                <a href="${escapeHtml(releaseUrl)}" target="_blank" rel="noopener noreferrer" class="download-stop inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  ${downloadLabel}
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAppModal(appId) {
+      const app = getAllDisplayApps().find(a => a.id === appId);
+      if (!app) return;
+      activeModalApp = app;
+      try { history.replaceState(null, '', '#app=' + app.id); } catch (e) {}
+
+      const style = CATEGORY_STYLES[app.category] || CATEGORY_STYLES.dev;
+      const modalIcon = document.getElementById('modalIcon');
+      modalIcon.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${app.gradient || style.gradient} flex items-center justify-center shadow-lg shrink-0`;
+      modalIcon.innerHTML = CATEGORY_ICONS[app.category] || CATEGORY_ICONS.dev;
+
+      document.getElementById('modalTitle').textContent = app.name;
+      document.getElementById('modalVersion').textContent = app.version || 'Latest';
+      document.getElementById('modalSubtitle').textContent = app.formerName ? `${app.categoryLabel} · ${app.formerName}` : (app.categoryLabel || app.category);
+      document.getElementById('modalDescription').textContent = app.description || app.tagline;
+      document.getElementById('modalPkg').textContent = app.packageId || 'N/A';
+      document.getElementById('modalNotes').textContent = app.releaseNotes || 'Latest signed build.';
+
+      document.getElementById('modalFeatures').innerHTML = (app.features || []).map(f => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
+          <span>${escapeHtml(f)}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalTech').innerHTML = (app.tech || []).map(t => `
+        <span class="px-2.5 py-1 rounded-lg bg-obsidian-800 border border-white/10 text-xs text-zinc-200">${escapeHtml(t)}</span>
+      `).join('');
+
+      const repoUrl = app.repo ? `https://github.com/${app.repo}` : 'https://github.com/debnathrahul18182112-lab';
+      const dlUrl = app.liveDownloadUrl || (app.repo ? `https://github.com/${app.repo}/releases/latest` : repoUrl);
+      document.getElementById('modalRepoLink').href = repoUrl;
+      document.getElementById('modalDownloadLink').href = dlUrl;
+      document.getElementById('modalDownloadText').textContent = app.liveDownloadUrl ? 'Download / Update APK' : 'Open Releases';
+      loadAppReleaseHistory(app);
+
+      openModal('appModal');
+    }
+
+    async function loadAppReleaseHistory(app) {
+      const historyEl = document.getElementById('modalReleaseHistory');
+      const countEl = document.getElementById('modalUpdatesCount');
+      historyEl.innerHTML = '';
+      countEl.textContent = '';
+      if (!app.repo) return;
+
+      historyEl.innerHTML = '<div class="text-[11px] text-zinc-500 font-mono">Loading update history...</div>';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${app.repo}/releases?per_page=5`);
+        if (!res.ok) {
+          historyEl.innerHTML = '';
+          return;
+        }
+        const releases = await res.json();
+        if (!Array.isArray(releases) || releases.length === 0) {
+          historyEl.innerHTML = '';
+          return;
+        }
+        countEl.textContent = `${releases.length} release(s)`;
+        const latest = releases[0];
+        if (latest && latest.body && latest.body.trim()) {
+          document.getElementById('modalNotes').textContent = latest.body.trim();
+        }
+        historyEl.innerHTML = releases.map((rel, idx) => {
+          const apk = (rel.assets || []).find(a => a.name && a.name.endsWith('-latest.apk')) || (rel.assets || []).find(a => a.name && a.name.endsWith('.apk'));
+          const dlUrl = apk ? apk.browser_download_url : rel.html_url;
+          const dateStr = rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          const sizeStr = apk && apk.size ? (apk.size / (1024 * 1024)).toFixed(2) + ' MB' : '';
+          const badge = idx === 0 ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">LATEST</span>' : '';
+          const bodyPreview = rel.body ? escapeHtml(rel.body.trim().split('\n').slice(0, 3).join(' ')).slice(0, 160) : 'Signed APK release.';
+          return `
+            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-white/10 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-semibold text-white">${escapeHtml(rel.tag_name || rel.name || 'Release')}</span>
+                  ${badge}
+                  ${dateStr ? `<span class="text-[11px] text-zinc-500">${escapeHtml(dateStr)}</span>` : ''}
+                  ${sizeStr ? `<span class="text-[11px] font-mono text-zinc-400">${escapeHtml(sizeStr)}</span>` : ''}
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-1 leading-relaxed">${bodyPreview}</p>
+              </div>
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 text-[11px] font-semibold transition">
+                <i data-lucide="download" class="w-3 h-3"></i>
+                ${idx === 0 ? 'Update' : 'APK'}
+              </a>
+            </div>
+          `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
+      } catch (e) {
+        historyEl.innerHTML = '';
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      if (id === 'appModal') {
+        activeModalApp = null;
+        try {
+          if (location.hash.startsWith('#app=')) history.replaceState(null, '', '#apps');
+        } catch (e) {}
+      }
+    }
+
+    let DISCOVERED_APPS = [];
+
+    function normalizeKey(str) {
+      return String(str || '').toLowerCase().replace(/-release$/i, '').replace(/[^a-z0-9]/g, '');
+    }
+
+    function isKnownAppRepo(repoFullName, repoName) {
+      const fullLower = String(repoFullName || '').toLowerCase();
+      const normRepo = normalizeKey(repoName);
+      return CONFIG.apps.some(app => {
+        if (app.repo && app.repo.toLowerCase() === fullLower) return true;
+        if (normalizeKey(app.name) === normRepo) return true;
+        if (Array.isArray(app.aliases)) {
+          return app.aliases.some(al => normalizeKey(al) === normRepo || al.toLowerCase() === String(repoName || '').toLowerCase());
+        }
+        return false;
+      });
+    }
+
+    function getAllDisplayApps() {
+      return [...CONFIG.apps, ...DISCOVERED_APPS];
+    }
+
+    async function syncGitHubReleases(manual = false) {
+      const icon = document.getElementById('refreshIcon');
+      const statusBar = document.getElementById('syncStatusBar');
+      const statusText = document.getElementById('syncStatusText');
+
+      icon.classList.add('animate-spin');
+      if (manual) {
+        statusBar.classList.remove('hidden');
+        statusText.textContent = 'Checking latest GitHub Releases & scanning for new APKs...';
+      }
+
+      let updatedCount = 0;
+      const tasks = CONFIG.apps.filter(a => a.repo).map(async app => {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${app.repo}/releases/latest`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.tag_name) {
+            app.version = data.tag_name;
+            if (data.body && data.body.trim()) {
+              app.releaseNotes = data.body.trim().slice(0, 320);
+            }
+            const apkAsset = (data.assets || []).find(asset => asset.name && asset.name.endsWith('-latest.apk')) || (data.assets || []).find(asset => asset.name && asset.name.endsWith('.apk'));
+            if (apkAsset && apkAsset.browser_download_url) {
+              app.liveDownloadUrl = apkAsset.browser_download_url;
+              if (apkAsset.size) {
+                app.apkSize = (apkAsset.size / (1024 * 1024)).toFixed(2) + ' MB';
+              }
+            }
+            updatedCount++;
+          }
+        } catch (err) {}
+      });
+
+      await Promise.all(tasks);
+
+      // Auto-Discover new public repos with .apk releases
+      let discoveredCount = 0;
+      if (CONFIG.autoDiscover !== false && CONFIG.githubUser) {
+        try {
+          const reposRes = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=100`);
+          if (reposRes.ok) {
+            const repos = await reposRes.json();
+            const newDiscovered = [];
+            const seenNormalized = new Set(CONFIG.apps.map(a => normalizeKey(a.name)));
+            const candidates = (repos || []).filter(r =>
+              r && !r.fork && !isKnownAppRepo(r.full_name, r.name) &&
+              !r.name.toLowerCase().endsWith('.github.io')
+            ).slice(0, 40);
+
+            await Promise.all(candidates.map(async r => {
+              try {
+                const relRes = await fetch(`https://api.github.com/repos/${r.full_name}/releases/latest`);
+                if (!relRes.ok) return;
+                const rel = await relRes.json();
+                const apkAsset = (rel.assets || []).find(asset => asset.name && asset.name.endsWith('-latest.apk')) || (rel.assets || []).find(asset => asset.name && asset.name.endsWith('.apk'));
+                if (!apkAsset || !apkAsset.browser_download_url) return;
+                const normName = normalizeKey(r.name);
+                if (seenNormalized.has(normName)) return;
+                seenNormalized.add(normName);
+                newDiscovered.push({
+                  id: 'auto-' + r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                  name: r.name.replace(/[-_]+/g, ' '),
+                  formerName: 'Auto-Discovered',
+                  category: 'dev',
+                  categoryLabel: 'New Release',
+                  version: rel.tag_name || 'Latest',
+                  apkSize: apkAsset.size ? (apkAsset.size / (1024 * 1024)).toFixed(2) + ' MB' : 'Android APK',
+                  packageId: r.full_name,
+                  repo: r.full_name,
+                  tagline: r.description || 'Newly published Android APK release on GitHub.',
+                  description: r.description || 'Automatically discovered from GitHub Releases.',
+                  gradient: 'from-cyan-400 via-indigo-500 to-emerald-400',
+                  badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                  features: ['Automatically discovered from GitHub Releases', 'Direct signed APK download'],
+                  releaseNotes: (rel.body && rel.body.trim()) ? rel.body.trim().slice(0, 320) : 'Latest GitHub Release.',
+                  tech: [r.language || 'Kotlin', 'GitHub Releases'],
+                  liveDownloadUrl: apkAsset.browser_download_url
+                });
+              } catch (e) {}
+            }));
+            DISCOVERED_APPS = newDiscovered;
+            discoveredCount = newDiscovered.length;
+          }
+        } catch (err) {}
+      } else {
+        DISCOVERED_APPS = [];
+      }
+
+      icon.classList.remove('animate-spin');
+      renderApps();
+      if (activeModalApp) openAppModal(activeModalApp.id);
+
+      if (manual) {
+        if (updatedCount > 0 || discoveredCount > 0) {
+          statusText.textContent = `Synced ${updatedCount} release(s)` + (discoveredCount > 0 ? ` and auto-discovered ${discoveredCount} new APK(s).` : '.');
+          showToast(`Synced ${updatedCount + discoveredCount} app(s)`);
+        } else {
+          statusText.textContent = 'Showing saved app versions (public GitHub API unavailable or no public releases yet).';
+          showToast('Showing saved app metadata');
+        }
+      }
+    }
+
+    // --- Owner Studio Logic ---
+    function openOwnerGate() {
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      document.getElementById('ownerPinInput').value = '';
+      openModal('ownerPinModal');
+      setTimeout(() => document.getElementById('ownerPinInput').focus(), 50);
+    }
+
+    function unlockOwnerStudio() {
+      const entered = document.getElementById('ownerPinInput').value.trim();
+      const expected = String(CONFIG.ownerPin || '1818');
+      if (entered !== expected) {
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+        return;
+      }
+      closeModal('ownerPinModal');
+      populateOwnerStudio();
+      openModal('ownerModal');
+    }
+
+    function populateOwnerStudio() {
+      document.getElementById('sHeroBadge').value = CONFIG.site.badgeText || '';
+      document.getElementById('sHeroHeadline').value = CONFIG.site.headline || '';
+      document.getElementById('sHeroSubtext').value = CONFIG.site.subtext || '';
+      document.getElementById('sOwnerPin').value = CONFIG.ownerPin || '1818';
+      document.getElementById('autoDiscoverToggle').checked = CONFIG.autoDiscover !== false;
+      try {
+        const savedToken = localStorage.getItem(GH_TOKEN_KEY);
+        if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
+      } catch (e) {}
+      renderOwnerAppsList();
+    }
+
+    function renderOwnerAppsList() {
+      const list = document.getElementById('ownerAppsList');
+      list.innerHTML = CONFIG.apps.map((app, idx) => `
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-sm text-white">${escapeHtml(app.name)}</span>
+              <span class="font-mono text-[11px] text-indigo-300">${escapeHtml(app.version || 'Latest')}</span>
+            </div>
+            <div class="text-[11px] font-mono text-zinc-500 truncate">${escapeHtml(app.packageId || '')} · ${escapeHtml(app.repo || 'No repo')}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="owner-edit-app px-2.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs text-zinc-200" data-index="${idx}">Edit</button>
+            <button type="button" class="owner-delete-app px-2.5 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 text-xs text-pink-300" data-index="${idx}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAppEditor(idx) {
+      const form = document.getElementById('ownerAppForm');
+      form.classList.remove('hidden');
+      document.getElementById('editAppIndex').value = String(idx);
+      if (idx >= 0 && CONFIG.apps[idx]) {
+        const app = CONFIG.apps[idx];
+        document.getElementById('appFormHeading').textContent = 'Edit ' + app.name;
+        document.getElementById('fAppName').value = app.name || '';
+        document.getElementById('fAppCategory').value = app.category || 'dev';
+        document.getElementById('fAppCatLabel').value = app.categoryLabel || '';
+        document.getElementById('fAppVersion').value = app.version || '';
+        document.getElementById('fAppPkg').value = app.packageId || '';
+        document.getElementById('fAppRepo').value = app.repo || '';
+        document.getElementById('fAppDirectUrl').value = app.liveDownloadUrl || '';
+        document.getElementById('fAppTagline').value = app.tagline || '';
+        document.getElementById('fAppDesc').value = app.description || '';
+        document.getElementById('fAppFeatures').value = (app.features || []).join('\n');
+        document.getElementById('fAppTech').value = (app.tech || []).join(', ');
+        document.getElementById('fAppSize').value = app.apkSize || '';
+      } else {
+        document.getElementById('appFormHeading').textContent = 'Add New App';
+        form.reset();
+        document.getElementById('editAppIndex').value = '-1';
+      }
+    }
+
+    function buildExportHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('style:not(#hikari-styles)').forEach(st => st.remove());
+      const grid = clone.querySelector('#appsGrid');
+      if (grid) grid.innerHTML = '';
+      const tabs = clone.querySelector('#categoryTabs');
+      if (tabs) tabs.innerHTML = '';
+      const ownerList = clone.querySelector('#ownerAppsList');
+      if (ownerList) ownerList.innerHTML = '';
+      clone.querySelectorAll('.modal-backdrop').forEach(m => {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      const cfgScript = clone.querySelector('#hikari-config');
+      if (cfgScript) {
+        cfgScript.textContent = '\n' + JSON.stringify(CONFIG, null, 2) + '\n  ';
+      }
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    async function pushUpdateToGithub() {
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const statusEl = document.getElementById('pushStatusMsg');
+      if (!repo || !token) {
+        statusEl.textContent = 'Enter both repo and GitHub token.';
+        return;
+      }
+      try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+
+      statusEl.textContent = 'Pushing updated index.html to GitHub...';
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/index.html`;
+        let sha = null;
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const htmlContent = buildExportHtml();
+        const encoded = btoa(unescape(encodeURIComponent(htmlContent)));
+        const body = {
+          message: 'Update HikariDeck via Owner Studio',
+          content: encoded
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          statusEl.textContent = 'Push failed: ' + (err.message || putRes.status);
+          return;
+        }
+        statusEl.textContent = 'Published! Live on GitHub Pages in ~1 minute.';
+        showToast('Pushed to GitHub!');
+      } catch (e) {
+        statusEl.textContent = 'Network error while pushing.';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderApps();
+      if (window.lucide) lucide.createIcons();
+
+      if (location.hash && location.hash.startsWith('#app=')) {
+        const targetId = location.hash.replace('#app=', '').trim();
+        if (CONFIG.apps.some(a => a.id === targetId)) openAppModal(targetId);
+      } else if (location.hash === '#owner') {
+        openOwnerGate();
+      }
+
+      // Secret 5-tap on HD logo to open Owner Studio
+      document.getElementById('brandLogoBtn').addEventListener('click', () => {
+        logoTapCount++;
+        if (logoTapTimer) clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          openOwnerGate();
+        }
+      });
+
+      // Keyboard shortcut Ctrl+Shift+E for Owner Studio
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          openOwnerGate();
+        } else if (e.key === 'Escape') {
+          closeModal('appModal');
+          closeModal('privacyModal');
+          closeModal('ownerPinModal');
+          closeModal('ownerModal');
+        }
+      });
+
+      // Category filtering
+      document.getElementById('categoryTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        renderApps();
+      });
+
+      // Search input
+      document.getElementById('appSearchInput').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderApps();
+      });
+
+      // Reset filters
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        document.getElementById('appSearchInput').value = '';
+        renderApps();
+      });
+
+      // App card click delegation
+      document.getElementById('appsGrid').addEventListener('click', e => {
+        if (e.target.closest('.download-stop')) return;
+        const card = e.target.closest('[data-app-id]');
+        if (card) openAppModal(card.dataset.appId);
+      });
+
+      // Modal controls
+      document.getElementById('closeAppModalBtn').addEventListener('click', () => closeModal('appModal'));
+      document.getElementById('appModal').addEventListener('click', e => {
+        if (e.target.id === 'appModal') closeModal('appModal');
+      });
+      document.getElementById('copyPkgBtn').addEventListener('click', () => {
+        if (activeModalApp) copyText(activeModalApp.packageId, 'Package ID');
+      });
+      document.getElementById('shareAppBtn').addEventListener('click', () => {
+        if (activeModalApp) {
+          const shareUrl = location.href.split('#')[0] + '#app=' + activeModalApp.id;
+          copyText(shareUrl, activeModalApp.name + ' link');
+        }
+      });
+
+      // Privacy modal
+      ['navPrivacyBtn', 'mobilePrivacyBtn', 'footerPrivacyBtn', 'modalPrivacyLink'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          closeModal('appModal');
+          document.getElementById('mobileMenu').classList.add('hidden');
+          openModal('privacyModal');
+        });
+      });
+      document.getElementById('closePrivacyBtn').addEventListener('click', () => closeModal('privacyModal'));
+      document.getElementById('privacyModal').addEventListener('click', e => {
+        if (e.target.id === 'privacyModal') closeModal('privacyModal');
+      });
+
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+      });
+
+      // Sync GitHub Releases
+      document.getElementById('refreshReleasesBtn').addEventListener('click', () => syncGitHubReleases(true));
+      document.getElementById('dismissSyncBtn').addEventListener('click', () => {
+        document.getElementById('syncStatusBar').classList.add('hidden');
+      });
+
+      // Owner PIN gate events
+      document.getElementById('closePinBtn').addEventListener('click', () => closeModal('ownerPinModal'));
+      document.getElementById('unlockOwnerBtn').addEventListener('click', unlockOwnerStudio);
+      document.getElementById('ownerPinInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') unlockOwnerStudio();
+      });
+
+      // Owner Studio events
+      document.getElementById('closeOwnerBtn').addEventListener('click', () => closeModal('ownerModal'));
+      document.querySelectorAll('.owner-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.ownerTab;
+          document.querySelectorAll('.owner-tab-btn').forEach(b => {
+            b.className = b === btn
+              ? 'owner-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold bg-indigo-500 text-white'
+              : 'owner-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white';
+          });
+          document.getElementById('ownerTabApps').classList.toggle('hidden', tab !== 'apps');
+          document.getElementById('ownerTabSite').classList.toggle('hidden', tab !== 'site');
+          document.getElementById('ownerTabPublish').classList.toggle('hidden', tab !== 'publish');
+        });
+      });
+
+      document.getElementById('autoDiscoverToggle').addEventListener('change', e => {
+        CONFIG.autoDiscover = e.target.checked;
+        saveLocalConfig();
+        syncGitHubReleases(false);
+        showToast(CONFIG.autoDiscover ? 'Auto-Discover enabled' : 'Auto-Discover paused');
+      });
+      document.getElementById('newAppFormBtn').addEventListener('click', () => openAppEditor(-1));
+      document.getElementById('cancelAppFormBtn').addEventListener('click', () => {
+        document.getElementById('ownerAppForm').classList.add('hidden');
+      });
+
+      document.getElementById('ownerAppsList').addEventListener('click', e => {
+        const editBtn = e.target.closest('.owner-edit-app');
+        if (editBtn) {
+          openAppEditor(Number(editBtn.dataset.index));
+          return;
+        }
+        const delBtn = e.target.closest('.owner-delete-app');
+        if (delBtn) {
+          const idx = Number(delBtn.dataset.index);
+          CONFIG.apps.splice(idx, 1);
+          saveLocalConfig();
+          renderOwnerAppsList();
+          renderApps();
+          showToast('App removed');
+        }
+      });
+
+      document.getElementById('ownerAppForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const idx = Number(document.getElementById('editAppIndex').value);
+        const name = document.getElementById('fAppName').value.trim();
+        const cat = document.getElementById('fAppCategory').value;
+        const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.dev;
+        const existing = idx >= 0 ? CONFIG.apps[idx] : {};
+        const item = {
+          id: existing.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '') || ('app' + Date.now()),
+          name,
+          formerName: existing.formerName || '',
+          category: cat,
+          categoryLabel: document.getElementById('fAppCatLabel').value.trim() || (cat === 'media' ? 'Media App' : cat === 'manga' ? 'Manga App' : 'Dev Tool'),
+          version: document.getElementById('fAppVersion').value.trim() || 'v1.0.0',
+          apkSize: document.getElementById('fAppSize').value.trim() || 'Android APK',
+          packageId: document.getElementById('fAppPkg').value.trim() || 'N/A',
+          repo: document.getElementById('fAppRepo').value.trim(),
+          tagline: document.getElementById('fAppTagline').value.trim(),
+          description: document.getElementById('fAppDesc').value.trim() || document.getElementById('fAppTagline').value.trim(),
+          gradient: existing.gradient || style.gradient,
+          badgeColor: existing.badgeColor || style.badgeColor,
+          features: document.getElementById('fAppFeatures').value.split('\n').map(x => x.trim()).filter(Boolean),
+          releaseNotes: existing.releaseNotes || 'Latest build.',
+          tech: document.getElementById('fAppTech').value.split(',').map(x => x.trim()).filter(Boolean),
+          liveDownloadUrl: document.getElementById('fAppDirectUrl').value.trim()
+        };
+        if (idx >= 0) CONFIG.apps[idx] = item;
+        else CONFIG.apps.push(item);
+
+        saveLocalConfig();
+        document.getElementById('ownerAppForm').classList.add('hidden');
+        renderOwnerAppsList();
+        renderApps();
+        showToast(idx >= 0 ? 'App updated!' : 'New app added!');
+      });
+
+      document.getElementById('saveSiteSettingsBtn').addEventListener('click', () => {
+        CONFIG.site.badgeText = document.getElementById('sHeroBadge').value.trim();
+        CONFIG.site.headline = document.getElementById('sHeroHeadline').value.trim();
+        CONFIG.site.subtext = document.getElementById('sHeroSubtext').value.trim();
+        const newPin = document.getElementById('sOwnerPin').value.trim();
+        if (newPin) CONFIG.ownerPin = newPin;
+        saveLocalConfig();
+        renderApps();
+        showToast('Site settings applied!');
+      });
+
+      document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        populateOwnerStudio();
+        renderApps();
+        showToast('Reset to default!');
+      });
+
+      document.getElementById('downloadSiteHtmlBtn').addEventListener('click', () => {
+        const html = buildExportHtml();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Updated index.html downloaded!');
+      });
+
+      document.getElementById('pushGithubBtn').addEventListener('click', pushUpdateToGithub);
+
+      syncGitHubReleases(false);
+    });
+  </script>
+</body>
+</html>

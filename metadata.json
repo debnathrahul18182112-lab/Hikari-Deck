@@ -1,0 +1,6 @@
+{
+  "name": "HikariDeck",
+  "description": "Indie Android App Store & Dev Lab — Download the latest signed native Android APKs built with Kotlin and Jetpack Compose.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
