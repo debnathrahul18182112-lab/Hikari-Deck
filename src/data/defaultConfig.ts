@@ -1,6 +1,7 @@
-import { AppCategory, HikariConfig } from '../types';
+import { AccentTone, AppCategory, HikariConfig } from '../types';
 
 export const STORAGE_KEY = 'hikarideck_owner_config_v2';
+export const GH_PAT_STORAGE_KEY = 'hikarideck_gh_pat_v1';
 
 export const CATEGORY_STYLES: Record<
   AppCategory,
@@ -20,16 +21,184 @@ export const CATEGORY_STYLES: Record<
   },
 };
 
+export const STAT_COLOR_CLASSES: Record<AccentTone, string> = {
+  white: 'text-white',
+  indigo: 'text-indigo-400',
+  cyan: 'text-cyan-400',
+  emerald: 'text-emerald-400',
+  pink: 'text-pink-400',
+  amber: 'text-amber-300',
+};
+
+export const TOOL_BADGE_CLASSES: Record<Exclude<AccentTone, 'white'>, string> = {
+  amber: 'bg-amber-400/15 text-amber-300',
+  cyan: 'bg-cyan-400/15 text-cyan-300',
+  pink: 'bg-pink-500/15 text-pink-300',
+  indigo: 'bg-indigo-500/15 text-indigo-300',
+  emerald: 'bg-emerald-500/15 text-emerald-300',
+};
+
+export const TECH_ACCENT_CLASSES: Record<Exclude<AccentTone, 'white'>, string> = {
+  indigo: 'bg-indigo-500/15 text-indigo-400',
+  cyan: 'bg-cyan-400/15 text-cyan-400',
+  emerald: 'bg-emerald-500/15 text-emerald-400',
+  pink: 'bg-pink-500/15 text-pink-400',
+  amber: 'bg-amber-400/15 text-amber-300',
+};
+
 export const DEFAULT_CONFIG: HikariConfig = {
   ownerPassword: 'Alisa Kujou',
   githubUser: 'debnathrahul18182112-lab',
   autoDiscover: true,
   hiddenRepos: [],
+  brand: {
+    initials: 'HD',
+    part1: 'Hikari',
+    part2: 'Deck',
+    navAppStore: 'App Store',
+    navOtherTools: 'Other Tools',
+    navTechStack: 'Tech Stack',
+    navPrivacy: 'Privacy Policy',
+    githubLabel: 'GitHub',
+    githubUrl: 'https://github.com/debnathrahul18182112-lab',
+  },
   site: {
     badgeText: 'Indie Android Apps · Kotlin & Jetpack Compose',
     headline: 'Welcome to HikariDeck.',
     subtext:
       'Fast, dark-themed native Android apps built with Kotlin and Jetpack Compose — from ad-free manga readers and trackers to neon music, video, and privacy tools. Download the latest signed APKs directly below.',
+    primaryCta: 'Download APKs',
+    secondaryCta: 'Explore Tools',
+    stats: [
+      {
+        id: 'stat-apps',
+        value: 'auto',
+        label: 'Native Android APKs',
+        color: 'white',
+        isDynamicAppCount: true,
+      },
+      {
+        id: 'stat-kotlin',
+        value: '100%',
+        label: 'Kotlin & Compose',
+        color: 'indigo',
+      },
+      {
+        id: 'stat-cicd',
+        value: 'CI/CD',
+        label: 'GitHub Actions Builds',
+        color: 'cyan',
+      },
+      {
+        id: 'stat-free',
+        value: 'Free',
+        label: 'Direct Signed Releases',
+        color: 'emerald',
+      },
+    ],
+  },
+  sections: {
+    appStoreTitle: 'App Store',
+    appStoreSubtitle:
+      'Tap any app for full features, release notes, and direct APK download.',
+    otherToolsTitle: 'Other Tools & Applets',
+    otherToolsSubtitle: 'Web companions, browser extensions, and utility applets.',
+    techStackTitle: 'Tech Stack & Workflow',
+    techStackSubtitle:
+      'Technologies powering these native Android builds and release pipelines.',
+  },
+  otherTools: [
+    {
+      id: 'tool-mangasync',
+      name: 'MangaSync',
+      badge: 'Web + Firefox',
+      badgeColor: 'amber',
+      icon: 'globe',
+      description:
+        'Personal web app and Firefox extension for auto-syncing manga reading history using GitHub Pages and GitHub Gists.',
+      footer: 'GitHub Pages · Gist Sync',
+    },
+    {
+      id: 'tool-gitsync',
+      name: 'GitSync App Builder',
+      badge: 'Build Applet',
+      badgeColor: 'cyan',
+      icon: 'git-branch',
+      description:
+        'Helper applet created to streamline syncing app codebases and automated Android release workflows with GitHub.',
+      footer: 'Workflow Utility',
+    },
+    {
+      id: 'tool-appinfo',
+      name: 'App Info Utility',
+      badge: 'Utility Applet',
+      badgeColor: 'pink',
+      icon: 'info',
+      description:
+        'Lightweight Android utility applet for inspecting installed app details, versions, and package metadata.',
+      footer: 'Android Utility',
+    },
+  ],
+  techGroups: [
+    {
+      id: 'tech-android',
+      title: 'Native Android Core',
+      accent: 'indigo',
+      icon: 'layers',
+      items: [
+        'Kotlin',
+        'Jetpack Compose',
+        'Material 3',
+        'Room Database',
+        'Jetpack Media3 & NextLib',
+        'DataStore & Coil',
+        'Credential Manager',
+      ],
+    },
+    {
+      id: 'tech-cicd',
+      title: 'Languages, APIs & CI/CD',
+      accent: 'cyan',
+      icon: 'terminal',
+      items: [
+        'C Programming',
+        'GitHub Actions Auto-APK',
+        'R8 / ProGuard Shrinking',
+        'GitHub Gist & Drive Sync',
+        'AniList GraphQL & Jikan API',
+        'Gemini API',
+        'HTML / CSS / JS',
+      ],
+    },
+  ],
+  footer: {
+    brandPart1: 'Hikari',
+    brandPart2: 'Deck',
+    tagline: 'Independent Android App Releases',
+    privacyLabel: 'App Privacy Policy',
+    githubLabel: 'GitHub',
+  },
+  privacyPolicy: {
+    title: 'App Privacy Policy',
+    intro:
+      'Apps published on HikariDeck (including AKARI, AuraPlay, KomaTrack, KomaVault, C Studio, and SecretNote) are designed with an offline-first, privacy-respecting approach.',
+    sections: [
+      {
+        id: 'privacy-local',
+        heading: '1. Local Data Storage',
+        body: 'Reading lists, playback preferences, saved secret links, and local files stay on your device using Android Room Database and DataStore.',
+      },
+      {
+        id: 'privacy-cloud',
+        heading: '2. Optional Cloud Sync',
+        body: 'When you voluntarily enable Google Drive (appDataFolder) or Private GitHub Gist sync, your backup data is stored solely inside your own personal cloud account. No personal data is sold or shared with third-party ad networks.',
+      },
+      {
+        id: 'privacy-contact',
+        heading: '3. Contact',
+        body: 'For support or privacy questions, open an issue on the respective GitHub repository under debnathrahul18182112-lab.',
+      },
+    ],
   },
   apps: [
     {
@@ -226,53 +395,3 @@ export const DEFAULT_CONFIG: HikariConfig = {
     },
   ],
 };
-
-export const OTHER_TOOLS = [
-  {
-    name: 'MangaSync',
-    badge: 'Web + Firefox',
-    badgeClass: 'bg-amber-400/15 text-amber-300',
-    icon: 'globe' as const,
-    description:
-      'Personal web app and Firefox extension for auto-syncing manga reading history using GitHub Pages and GitHub Gists.',
-    footer: 'GitHub Pages · Gist Sync',
-  },
-  {
-    name: 'GitSync App Builder',
-    badge: 'Build Applet',
-    badgeClass: 'bg-cyan-400/15 text-cyan-300',
-    icon: 'git-branch' as const,
-    description:
-      'Helper applet created to streamline syncing app codebases and automated Android release workflows with GitHub.',
-    footer: 'Workflow Utility',
-  },
-  {
-    name: 'App Info Utility',
-    badge: 'Utility Applet',
-    badgeClass: 'bg-pink-500/15 text-pink-300',
-    icon: 'info' as const,
-    description:
-      'Lightweight Android utility applet for inspecting installed app details, versions, and package metadata.',
-    footer: 'Android Utility',
-  },
-];
-
-export const TECH_STACK_ANDROID = [
-  'Kotlin',
-  'Jetpack Compose',
-  'Material 3',
-  'Room Database',
-  'Jetpack Media3 & NextLib',
-  'DataStore & Coil',
-  'Credential Manager',
-];
-
-export const TECH_STACK_CICD = [
-  'C Programming',
-  'GitHub Actions Auto-APK',
-  'R8 / ProGuard Shrinking',
-  'GitHub Gist & Drive Sync',
-  'AniList GraphQL & Jikan API',
-  'Gemini API',
-  'HTML / CSS / JS',
-];

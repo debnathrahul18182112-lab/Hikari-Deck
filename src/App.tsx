@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
+  Code2,
+  Cpu,
   Download,
   GitBranch,
   Github,
@@ -9,55 +12,47 @@ import {
   Menu,
   RefreshCw,
   Search,
+  SlidersHorizontal,
   Smartphone,
   Sparkles,
   Terminal,
   X,
 } from 'lucide-react';
-import { AppCategory, AppItem, HikariConfig } from './types';
+import {
+  AppCategory,
+  AppItem,
+  HikariConfig,
+  TechGroupIconName,
+  ToolIconName,
+} from './types';
 import {
   CATEGORY_STYLES,
   DEFAULT_CONFIG,
-  OTHER_TOOLS,
+  STAT_COLOR_CLASSES,
   STORAGE_KEY,
-  TECH_STACK_ANDROID,
-  TECH_STACK_CICD,
+  TECH_ACCENT_CLASSES,
+  TOOL_BADGE_CLASSES,
 } from './data/defaultConfig';
+import { mergeWithDefaultConfig } from './utils/configExport';
 import { syncReleasesAndDiscover } from './utils/githubSync';
 import { AppIcon } from './components/AppIcon';
 import { AppModal } from './components/AppModal';
+import { EditableText } from './components/EditableText';
 import { PrivacyModal } from './components/PrivacyModal';
 import { OwnerGateModal } from './components/OwnerGateModal';
 import { OwnerStudioModal } from './components/OwnerStudioModal';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
 
 function loadSavedConfig(): HikariConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<HikariConfig>;
-      if (parsed && Array.isArray(parsed.apps) && parsed.site) {
-        return {
-          ownerPassword:
-            typeof parsed.ownerPassword === 'string' &&
-            parsed.ownerPassword.trim()
-              ? parsed.ownerPassword
-              : DEFAULT_CONFIG.ownerPassword,
-          githubUser: parsed.githubUser || DEFAULT_CONFIG.githubUser,
-          autoDiscover:
-            typeof parsed.autoDiscover === 'boolean'
-              ? parsed.autoDiscover
-              : true,
-          hiddenRepos: Array.isArray(parsed.hiddenRepos)
-            ? parsed.hiddenRepos
-            : [],
-          site: {
-            badgeText: parsed.site.badgeText || DEFAULT_CONFIG.site.badgeText,
-            headline: parsed.site.headline || DEFAULT_CONFIG.site.headline,
-            subtext: parsed.site.subtext || DEFAULT_CONFIG.site.subtext,
-          },
-          apps: parsed.apps,
-        };
-      }
+      return mergeWithDefaultConfig(parsed);
     }
   } catch {
     // Fallback to default config
@@ -70,6 +65,36 @@ function saveConfigToStorage(cfg: HikariConfig): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
   } catch {
     // Ignore storage quota errors
+  }
+}
+
+function renderToolIcon(icon: ToolIconName) {
+  switch (icon) {
+    case 'globe':
+      return <Globe className="w-4 h-4 text-zinc-400" />;
+    case 'git-branch':
+      return <GitBranch className="w-4 h-4 text-zinc-400" />;
+    case 'sparkles':
+      return <Sparkles className="w-4 h-4 text-zinc-400" />;
+    case 'terminal':
+      return <Terminal className="w-4 h-4 text-zinc-400" />;
+    case 'info':
+    default:
+      return <Info className="w-4 h-4 text-zinc-400" />;
+  }
+}
+
+function renderTechGroupIcon(icon: TechGroupIconName) {
+  switch (icon) {
+    case 'terminal':
+      return <Terminal className="w-4 h-4" />;
+    case 'code':
+      return <Code2 className="w-4 h-4" />;
+    case 'cpu':
+      return <Cpu className="w-4 h-4" />;
+    case 'layers':
+    default:
+      return <Layers className="w-4 h-4" />;
   }
 }
 
@@ -86,15 +111,21 @@ export default function App() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncStatusText, setSyncStatusText] = useState<string | null>(null);
 
-  // Modals
+  // Modals & Hidden Owner Visual Edit Mode
   const [activeModalAppId, setActiveModalAppId] = useState<string | null>(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [ownerGateOpen, setOwnerGateOpen] = useState(false);
   const [ownerStudioOpen, setOwnerStudioOpen] = useState(false);
+  const [visualEditMode, setVisualEditMode] = useState(false);
 
   // Toast
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  // PWA install prompt
+  const [deferredInstallPrompt, setDeferredInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
 
   // Secret 5-tap logo state
   const logoTapCountRef = useRef(0);
@@ -169,7 +200,6 @@ export default function App() {
       );
 
       setConfig((prev) => {
-        // Merge updated release metadata onto current apps safely
         const updatedMap = new Map(result.updatedApps.map((a) => [a.id, a]));
         return {
           ...prev,
@@ -253,6 +283,62 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [ownerStudioOpen]);
 
+  // PWA installability & standalone detection
+  useEffect(() => {
+    const checkStandalone = () =>
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone ===
+        true;
+
+    setIsStandalone(checkStandalone());
+
+    const mediaQuery = window.matchMedia('(display-mode: standalone)');
+    const handleDisplayModeChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setIsStandalone(true);
+        setDeferredInstallPrompt(null);
+      }
+    };
+
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      if (!checkStandalone()) {
+        setDeferredInstallPrompt(e as BeforeInstallPromptEvent);
+      }
+    };
+
+    const handleAppInstalled = () => {
+      setIsStandalone(true);
+      setDeferredInstallPrompt(null);
+      showToast('HikariDeck installed!');
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    mediaQuery.addEventListener?.('change', handleDisplayModeChange);
+
+    return () => {
+      window.removeEventListener(
+        'beforeinstallprompt',
+        handleBeforeInstallPrompt
+      );
+      window.removeEventListener('appinstalled', handleAppInstalled);
+      mediaQuery.removeEventListener?.('change', handleDisplayModeChange);
+    };
+  }, [showToast]);
+
+  const handleInstallApp = async () => {
+    if (!deferredInstallPrompt) return;
+    await deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setIsStandalone(true);
+      setDeferredInstallPrompt(null);
+    }
+  };
+
+  const canInstallPwa = Boolean(deferredInstallPrompt) && !isStandalone;
+
   const handleOpenAppModal = (appId: string) => {
     setActiveModalAppId(appId);
     try {
@@ -274,6 +360,7 @@ export default function App() {
   };
 
   const handleBrandLogoTap = () => {
+    if (visualEditMode) return;
     logoTapCountRef.current += 1;
     if (logoTapTimerRef.current) window.clearTimeout(logoTapTimerRef.current);
     logoTapTimerRef.current = window.setTimeout(() => {
@@ -286,13 +373,27 @@ export default function App() {
     }
   };
 
-  const handleUpdateConfig = (next: HikariConfig, resync = false) => {
-    setConfig(next);
-    saveConfigToStorage(next);
-    if (resync) {
-      runSync(false, next);
-    }
-  };
+  const handleUpdateConfig = useCallback(
+    (next: HikariConfig, resync = false) => {
+      setConfig(next);
+      saveConfigToStorage(next);
+      if (resync) {
+        runSync(false, next);
+      }
+    },
+    [runSync]
+  );
+
+  const patchConfig = useCallback(
+    (updater: (prev: HikariConfig) => HikariConfig) => {
+      setConfig((prev) => {
+        const next = updater(prev);
+        saveConfigToStorage(next);
+        return next;
+      });
+    },
+    []
+  );
 
   const handleResetDefaults = () => {
     try {
@@ -337,27 +438,36 @@ export default function App() {
     });
   }, [allDisplayApps, activeCategory, searchQuery]);
 
-  const renderHeroHeadline = () => {
+  const renderHeroHeadlineContent = () => {
     const headline = config.site.headline || 'Welcome to HikariDeck.';
-    if (headline.includes('HikariDeck')) {
-      const parts = headline.split('HikariDeck');
+    const brandName = `${config.brand.part1}${config.brand.part2}`;
+    const highlightTarget =
+      brandName && headline.includes(brandName)
+        ? brandName
+        : headline.includes('HikariDeck')
+          ? 'HikariDeck'
+          : null;
+
+    if (highlightTarget) {
+      const parts = headline.split(highlightTarget);
       return (
         <>
           {parts[0]}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-pink-400">
-            HikariDeck
+            {highlightTarget}
           </span>
-          {parts.slice(1).join('HikariDeck')}
+          {parts.slice(1).join(highlightTarget)}
         </>
       );
     }
     return headline;
   };
 
-  const githubProfileUrl = `https://github.com/${config.githubUser}`;
+  const githubProfileUrl =
+    config.brand.githubUrl || `https://github.com/${config.githubUser}`;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${visualEditMode ? 'pb-20' : ''}`}>
       {/* Sticky Glass Navigation */}
       <header className="glass-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -365,16 +475,41 @@ export default function App() {
             type="button"
             onClick={handleBrandLogoTap}
             className="flex items-center gap-2.5 group shrink-0 text-left focus:outline-none cursor-pointer select-none"
-            title="HikariDeck"
+            title={`${config.brand.part1}${config.brand.part2}`}
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
               <span className="font-display font-extrabold text-sm text-white tracking-tight">
-                HD
+                <EditableText
+                  value={config.brand.initials}
+                  enabled={visualEditMode}
+                  onChange={(initials) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      brand: { ...p.brand, initials: initials.slice(0, 4) },
+                    }))
+                  }
+                />
               </span>
             </div>
             <span className="font-display font-extrabold text-lg tracking-tight">
-              <span className="text-[#F4F4F5]">Hikari</span>
-              <span className="text-[#22D3EE]">Deck</span>
+              <span className="text-[#F4F4F5]">
+                <EditableText
+                  value={config.brand.part1}
+                  enabled={visualEditMode}
+                  onChange={(part1) =>
+                    patchConfig((p) => ({ ...p, brand: { ...p.brand, part1 } }))
+                  }
+                />
+              </span>
+              <span className="text-[#22D3EE]">
+                <EditableText
+                  value={config.brand.part2}
+                  enabled={visualEditMode}
+                  onChange={(part2) =>
+                    patchConfig((p) => ({ ...p, brand: { ...p.brand, part2 } }))
+                  }
+                />
+              </span>
             </span>
           </button>
 
@@ -383,30 +518,77 @@ export default function App() {
               href="#apps"
               className="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition"
             >
-              App Store
+              <EditableText
+                value={config.brand.navAppStore}
+                enabled={visualEditMode}
+                onChange={(navAppStore) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navAppStore },
+                  }))
+                }
+              />
             </a>
             <a
               href="#tools"
               className="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition"
             >
-              Other Tools
+              <EditableText
+                value={config.brand.navOtherTools}
+                enabled={visualEditMode}
+                onChange={(navOtherTools) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navOtherTools },
+                  }))
+                }
+              />
             </a>
             <a
               href="#stack"
               className="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition"
             >
-              Tech Stack
+              <EditableText
+                value={config.brand.navTechStack}
+                enabled={visualEditMode}
+                onChange={(navTechStack) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navTechStack },
+                  }))
+                }
+              />
             </a>
             <button
               type="button"
               onClick={() => setPrivacyOpen(true)}
               className="px-3.5 py-2 rounded-lg hover:text-zinc-100 hover:bg-white/5 transition cursor-pointer"
             >
-              Privacy Policy
+              <EditableText
+                value={config.brand.navPrivacy}
+                enabled={visualEditMode}
+                onChange={(navPrivacy) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    brand: { ...p.brand, navPrivacy },
+                  }))
+                }
+              />
             </button>
           </nav>
 
           <div className="flex items-center gap-2">
+            {canInstallPwa && (
+              <button
+                type="button"
+                onClick={handleInstallApp}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Download className="w-4 h-4" />
+                <span>Install App</span>
+              </button>
+            )}
+
             <a
               href={githubProfileUrl}
               target="_blank"
@@ -414,7 +596,18 @@ export default function App() {
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs sm:text-sm font-medium text-zinc-100 transition"
             >
               <Github className="w-4 h-4 text-indigo-400" />
-              <span className="hidden sm:inline">GitHub</span>
+              <span className="hidden sm:inline">
+                <EditableText
+                  value={config.brand.githubLabel}
+                  enabled={visualEditMode}
+                  onChange={(githubLabel) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      brand: { ...p.brand, githubLabel },
+                    }))
+                  }
+                />
+              </span>
             </a>
 
             <button
@@ -440,21 +633,21 @@ export default function App() {
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              App Store
+              {config.brand.navAppStore}
             </a>
             <a
               href="#tools"
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              Other Tools
+              {config.brand.navOtherTools}
             </a>
             <a
               href="#stack"
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
-              Tech Stack
+              {config.brand.navTechStack}
             </a>
             <button
               type="button"
@@ -464,13 +657,29 @@ export default function App() {
               }}
               className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white cursor-pointer"
             >
-              Privacy Policy
+              {config.brand.navPrivacy}
             </button>
+            {canInstallPwa && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleInstallApp();
+                }}
+                className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Install App</span>
+              </button>
+            )}
           </div>
         )}
       </header>
 
-      <main id="top" className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-20 flex-1">
+      <main
+        id="top"
+        className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-20 flex-1"
+      >
         {/* Hero Section */}
         <section className="pt-12 sm:pt-16 pb-12">
           <div className="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
@@ -480,15 +689,47 @@ export default function App() {
             <div className="relative z-10 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{config.site.badgeText}</span>
+                <span>
+                  <EditableText
+                    value={config.site.badgeText}
+                    enabled={visualEditMode}
+                    onChange={(badgeText) =>
+                      patchConfig((p) => ({
+                        ...p,
+                        site: { ...p.site, badgeText },
+                      }))
+                    }
+                  />
+                </span>
               </div>
 
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
-                {renderHeroHeadline()}
+                <EditableText
+                  value={config.site.headline}
+                  enabled={visualEditMode}
+                  onChange={(headline) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      site: { ...p.site, headline },
+                    }))
+                  }
+                >
+                  {renderHeroHeadlineContent()}
+                </EditableText>
               </h1>
 
               <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
-                {config.site.subtext}
+                <EditableText
+                  value={config.site.subtext}
+                  enabled={visualEditMode}
+                  multiline
+                  onChange={(subtext) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      site: { ...p.site, subtext },
+                    }))
+                  }
+                />
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -497,51 +738,88 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition"
                 >
                   <Smartphone className="w-4 h-4" />
-                  Download APKs
+                  <EditableText
+                    value={config.site.primaryCta}
+                    enabled={visualEditMode}
+                    onChange={(primaryCta) =>
+                      patchConfig((p) => ({
+                        ...p,
+                        site: { ...p.site, primaryCta },
+                      }))
+                    }
+                  />
                 </a>
                 <a
                   href="#tools"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-zinc-200 font-medium text-sm transition"
                 >
                   <Sparkles className="w-4 h-4 text-cyan-400" />
-                  Explore Tools
+                  <EditableText
+                    value={config.site.secondaryCta}
+                    enabled={visualEditMode}
+                    onChange={(secondaryCta) =>
+                      patchConfig((p) => ({
+                        ...p,
+                        site: { ...p.site, secondaryCta },
+                      }))
+                    }
+                  />
                 </a>
               </div>
 
               {/* Quick Facts Strip */}
               <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div>
-                  <div className="font-display font-bold text-2xl text-white tabular-nums">
-                    {allDisplayApps.length}
-                  </div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
-                    Native Android APKs
-                  </div>
-                </div>
-                <div>
-                  <div className="font-display font-bold text-2xl text-indigo-400">
-                    100%
-                  </div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
-                    Kotlin &amp; Compose
-                  </div>
-                </div>
-                <div>
-                  <div className="font-display font-bold text-2xl text-cyan-400">
-                    CI/CD
-                  </div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
-                    GitHub Actions Builds
-                  </div>
-                </div>
-                <div>
-                  <div className="font-display font-bold text-2xl text-emerald-400">
-                    Free
-                  </div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
-                    Direct Signed Releases
-                  </div>
-                </div>
+                {config.site.stats.map((stat, idx) => {
+                  const isAutoCount =
+                    stat.value.trim().toLowerCase() === 'auto' ||
+                    (stat.isDynamicAppCount && !stat.value.trim());
+                  const displayVal = isAutoCount
+                    ? String(allDisplayApps.length)
+                    : stat.value;
+                  const colorCls =
+                    STAT_COLOR_CLASSES[stat.color] || 'text-white';
+
+                  return (
+                    <div key={stat.id}>
+                      <div
+                        className={`font-display font-bold text-2xl tabular-nums ${colorCls}`}
+                      >
+                        <EditableText
+                          value={stat.value}
+                          enabled={visualEditMode}
+                          onChange={(value) =>
+                            patchConfig((p) => {
+                              const nextStats = [...p.site.stats];
+                              nextStats[idx] = { ...stat, value };
+                              return {
+                                ...p,
+                                site: { ...p.site, stats: nextStats },
+                              };
+                            })
+                          }
+                        >
+                          {displayVal}
+                        </EditableText>
+                      </div>
+                      <div className="text-xs text-zinc-400 mt-0.5">
+                        <EditableText
+                          value={stat.label}
+                          enabled={visualEditMode}
+                          onChange={(label) =>
+                            patchConfig((p) => {
+                              const nextStats = [...p.site.stats];
+                              nextStats[idx] = { ...stat, label };
+                              return {
+                                ...p,
+                                site: { ...p.site, stats: nextStats },
+                              };
+                            })
+                          }
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -552,11 +830,28 @@ export default function App() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-                App Store
+                <EditableText
+                  value={config.sections.appStoreTitle}
+                  enabled={visualEditMode}
+                  onChange={(appStoreTitle) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      sections: { ...p.sections, appStoreTitle },
+                    }))
+                  }
+                />
               </h2>
               <p className="text-sm text-zinc-400 mt-1">
-                Tap any app for full features, release notes, and direct APK
-                download.
+                <EditableText
+                  value={config.sections.appStoreSubtitle}
+                  enabled={visualEditMode}
+                  onChange={(appStoreSubtitle) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      sections: { ...p.sections, appStoreSubtitle },
+                    }))
+                  }
+                />
               </p>
             </div>
 
@@ -651,11 +946,23 @@ export default function App() {
                   : app.repo
                     ? 'Releases'
                     : 'GitHub';
+                const canInlineEditApp = visualEditMode && !app.isAutoDiscovered;
+
+                const updateThisApp = (patch: Partial<AppItem>) => {
+                  patchConfig((p) => ({
+                    ...p,
+                    apps: p.apps.map((item) =>
+                      item.id === app.id ? { ...item, ...patch } : item
+                    ),
+                  }));
+                };
 
                 return (
                   <article
                     key={app.id}
-                    onClick={() => handleOpenAppModal(app.id)}
+                    onClick={() => {
+                      if (!visualEditMode) handleOpenAppModal(app.id);
+                    }}
                     className="app-card glass-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
                   >
                     <div>
@@ -668,23 +975,42 @@ export default function App() {
                           </div>
                           <div className="min-w-0">
                             <h3 className="font-display font-bold text-lg text-white leading-tight truncate">
-                              {app.name}
+                              <EditableText
+                                value={app.name}
+                                enabled={canInlineEditApp}
+                                onChange={(name) => updateThisApp({ name })}
+                              />
                             </h3>
                             <span
                               className={`inline-block mt-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${badge}`}
                             >
-                              {app.categoryLabel || app.category}
+                              <EditableText
+                                value={app.categoryLabel || app.category}
+                                enabled={canInlineEditApp}
+                                onChange={(categoryLabel) =>
+                                  updateThisApp({ categoryLabel })
+                                }
+                              />
                             </span>
                           </div>
                         </div>
 
                         <span className="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-white/10 font-mono text-[11px] text-zinc-300 shrink-0">
-                          {app.version || 'Latest'}
+                          <EditableText
+                            value={app.version || 'Latest'}
+                            enabled={canInlineEditApp}
+                            onChange={(version) => updateThisApp({ version })}
+                          />
                         </span>
                       </div>
 
                       <p className="text-sm text-zinc-300 leading-relaxed">
-                        {app.tagline}
+                        <EditableText
+                          value={app.tagline}
+                          enabled={canInlineEditApp}
+                          multiline
+                          onChange={(tagline) => updateThisApp({ tagline })}
+                        />
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -701,7 +1027,11 @@ export default function App() {
 
                     <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] text-zinc-500 truncate">
-                        {app.apkSize || 'Android APK'}
+                        <EditableText
+                          value={app.apkSize || 'Android APK'}
+                          enabled={canInlineEditApp}
+                          onChange={(apkSize) => updateThisApp({ apkSize })}
+                        />
                       </span>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -753,45 +1083,99 @@ export default function App() {
         <section id="tools" className="pt-14 scroll-mt-20">
           <div className="mb-6">
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-              Other Tools &amp; Applets
+              <EditableText
+                value={config.sections.otherToolsTitle}
+                enabled={visualEditMode}
+                onChange={(otherToolsTitle) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    sections: { ...p.sections, otherToolsTitle },
+                  }))
+                }
+              />
             </h2>
             <p className="text-sm text-zinc-400 mt-1">
-              Web companions, browser extensions, and utility applets.
+              <EditableText
+                value={config.sections.otherToolsSubtitle}
+                enabled={visualEditMode}
+                onChange={(otherToolsSubtitle) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    sections: { ...p.sections, otherToolsSubtitle },
+                  }))
+                }
+              />
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {OTHER_TOOLS.map((tool) => (
+            {config.otherTools.map((tool, idx) => (
               <div
-                key={tool.name}
+                key={tool.id}
                 className="glass-card rounded-2xl p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${tool.badgeClass}`}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                        TOOL_BADGE_CLASSES[tool.badgeColor] ||
+                        TOOL_BADGE_CLASSES.cyan
+                      }`}
                     >
-                      {tool.badge}
+                      <EditableText
+                        value={tool.badge}
+                        enabled={visualEditMode}
+                        onChange={(badge) =>
+                          patchConfig((p) => {
+                            const next = [...p.otherTools];
+                            next[idx] = { ...tool, badge };
+                            return { ...p, otherTools: next };
+                          })
+                        }
+                      />
                     </span>
-                    {tool.icon === 'globe' && (
-                      <Globe className="w-4 h-4 text-zinc-400" />
-                    )}
-                    {tool.icon === 'git-branch' && (
-                      <GitBranch className="w-4 h-4 text-zinc-400" />
-                    )}
-                    {tool.icon === 'info' && (
-                      <Info className="w-4 h-4 text-zinc-400" />
-                    )}
+                    {renderToolIcon(tool.icon)}
                   </div>
                   <h3 className="font-display font-bold text-lg text-white">
-                    {tool.name}
+                    <EditableText
+                      value={tool.name}
+                      enabled={visualEditMode}
+                      onChange={(name) =>
+                        patchConfig((p) => {
+                          const next = [...p.otherTools];
+                          next[idx] = { ...tool, name };
+                          return { ...p, otherTools: next };
+                        })
+                      }
+                    />
                   </h3>
                   <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-                    {tool.description}
+                    <EditableText
+                      value={tool.description}
+                      enabled={visualEditMode}
+                      multiline
+                      onChange={(description) =>
+                        patchConfig((p) => {
+                          const next = [...p.otherTools];
+                          next[idx] = { ...tool, description };
+                          return { ...p, otherTools: next };
+                        })
+                      }
+                    />
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-white/5 text-xs font-mono text-zinc-500">
-                  {tool.footer}
+                  <EditableText
+                    value={tool.footer}
+                    enabled={visualEditMode}
+                    onChange={(footer) =>
+                      patchConfig((p) => {
+                        const next = [...p.otherTools];
+                        next[idx] = { ...tool, footer };
+                        return { ...p, otherTools: next };
+                      })
+                    }
+                  />
                 </div>
               </div>
             ))}
@@ -802,56 +1186,81 @@ export default function App() {
         <section id="stack" className="pt-14 scroll-mt-20">
           <div className="mb-6">
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-              Tech Stack &amp; Workflow
+              <EditableText
+                value={config.sections.techStackTitle}
+                enabled={visualEditMode}
+                onChange={(techStackTitle) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    sections: { ...p.sections, techStackTitle },
+                  }))
+                }
+              />
             </h2>
             <p className="text-sm text-zinc-400 mt-1">
-              Technologies powering these native Android builds and release
-              pipelines.
+              <EditableText
+                value={config.sections.techStackSubtitle}
+                enabled={visualEditMode}
+                onChange={(techStackSubtitle) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    sections: { ...p.sections, techStackSubtitle },
+                  }))
+                }
+              />
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="glass-card rounded-2xl p-6">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <h3 className="font-display font-bold text-base text-white">
-                  Native Android Core
-                </h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {TECH_STACK_ANDROID.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200"
+            {config.techGroups.map((group, gIdx) => (
+              <div key={group.id} className="glass-card rounded-2xl p-6">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                      TECH_ACCENT_CLASSES[group.accent] ||
+                      TECH_ACCENT_CLASSES.indigo
+                    }`}
                   >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="glass-card rounded-2xl p-6">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-cyan-400/15 flex items-center justify-center text-cyan-400">
-                  <Terminal className="w-4 h-4" />
+                    {renderTechGroupIcon(group.icon)}
+                  </div>
+                  <h3 className="font-display font-bold text-base text-white">
+                    <EditableText
+                      value={group.title}
+                      enabled={visualEditMode}
+                      onChange={(title) =>
+                        patchConfig((p) => {
+                          const next = [...p.techGroups];
+                          next[gIdx] = { ...group, title };
+                          return { ...p, techGroups: next };
+                        })
+                      }
+                    />
+                  </h3>
                 </div>
-                <h3 className="font-display font-bold text-base text-white">
-                  Languages, APIs &amp; CI/CD
-                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item, pIdx) => (
+                    <span
+                      key={`${group.id}-${pIdx}`}
+                      className="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200"
+                    >
+                      <EditableText
+                        value={item}
+                        enabled={visualEditMode}
+                        onChange={(nextLabel) =>
+                          patchConfig((p) => {
+                            const nextGroups = [...p.techGroups];
+                            const nextItems = [...group.items];
+                            nextItems[pIdx] = nextLabel;
+                            nextGroups[gIdx] = { ...group, items: nextItems };
+                            return { ...p, techGroups: nextGroups };
+                          })
+                        }
+                      />
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {TECH_STACK_CICD.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-medium text-zinc-200"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -859,10 +1268,42 @@ export default function App() {
         <footer className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-zinc-300">
-              Hikari<span className="text-cyan-400">Deck</span>
+              <EditableText
+                value={config.footer.brandPart1}
+                enabled={visualEditMode}
+                onChange={(brandPart1) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    footer: { ...p.footer, brandPart1 },
+                  }))
+                }
+              />
+              <span className="text-cyan-400">
+                <EditableText
+                  value={config.footer.brandPart2}
+                  enabled={visualEditMode}
+                  onChange={(brandPart2) =>
+                    patchConfig((p) => ({
+                      ...p,
+                      footer: { ...p.footer, brandPart2 },
+                    }))
+                  }
+                />
+              </span>
             </span>
             <span>·</span>
-            <span>Independent Android App Releases</span>
+            <span>
+              <EditableText
+                value={config.footer.tagline}
+                enabled={visualEditMode}
+                onChange={(tagline) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    footer: { ...p.footer, tagline },
+                  }))
+                }
+              />
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <button
@@ -870,7 +1311,16 @@ export default function App() {
               onClick={() => setPrivacyOpen(true)}
               className="hover:text-zinc-200 transition cursor-pointer"
             >
-              App Privacy Policy
+              <EditableText
+                value={config.footer.privacyLabel}
+                enabled={visualEditMode}
+                onChange={(privacyLabel) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    footer: { ...p.footer, privacyLabel },
+                  }))
+                }
+              />
             </button>
             <a
               href={githubProfileUrl}
@@ -878,7 +1328,16 @@ export default function App() {
               rel="noopener noreferrer"
               className="hover:text-zinc-200 transition"
             >
-              GitHub
+              <EditableText
+                value={config.footer.githubLabel}
+                enabled={visualEditMode}
+                onChange={(githubLabel) =>
+                  patchConfig((p) => ({
+                    ...p,
+                    footer: { ...p.footer, githubLabel },
+                  }))
+                }
+              />
             </a>
           </div>
         </footer>
@@ -898,7 +1357,11 @@ export default function App() {
 
       <PrivacyModal
         open={privacyOpen}
-        githubUser={config.githubUser}
+        policy={config.privacyPolicy}
+        visualEditMode={visualEditMode}
+        onUpdatePolicy={(privacyPolicy) =>
+          patchConfig((p) => ({ ...p, privacyPolicy }))
+        }
         onClose={() => setPrivacyOpen(false)}
       />
 
@@ -917,18 +1380,69 @@ export default function App() {
         config={config}
         discoveredApps={discoveredApps}
         onClose={() => setOwnerStudioOpen(false)}
+        onEnableVisualEditMode={() => {
+          setOwnerStudioOpen(false);
+          setVisualEditMode(true);
+          showToast('Visual Edit Mode ON — click any text to edit');
+        }}
         onUpdateConfig={handleUpdateConfig}
         onResetDefaults={handleResetDefaults}
         onToast={showToast}
         onCopy={copyText}
       />
 
+      {/* Hidden Owner Visual Edit Mode Floating Toolbar */}
+      {visualEditMode && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg px-3.5 py-2.5 rounded-2xl glass-card border border-cyan-400/40 shadow-2xl shadow-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-xs font-semibold text-cyan-300 whitespace-nowrap">
+              Visual Edit Mode ON
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                saveConfigToStorage(config);
+                showToast('All visual edits saved locally!');
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold transition cursor-pointer"
+            >
+              <Check className="w-3.5 h-3.5" />
+              Save
+            </button>
+            <button
+              type="button"
+              onClick={() => setOwnerStudioOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              Open Studio
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setVisualEditMode(false);
+                showToast('Exited Visual Edit Mode');
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-zinc-300 text-xs font-semibold transition cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              Exit
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Toast Notification */}
       {toastMsg && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-obsidian-800 border border-indigo-400/40 text-xs font-medium text-zinc-100 shadow-xl"
+          className={`fixed right-5 z-50 px-4 py-2.5 rounded-xl bg-obsidian-800 border border-indigo-400/40 text-xs font-medium text-zinc-100 shadow-xl ${
+            visualEditMode ? 'bottom-20' : 'bottom-5'
+          }`}
         >
           {toastMsg}
         </div>
