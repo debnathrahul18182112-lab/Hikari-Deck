@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T19:06:45.738Z",
+  "updatedAt": "2026-12-13T19:08:25.210Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -84,13 +84,13 @@
       "name": "Yomi (KomaVault)",
       "sourceRepo": "KomaVault",
       "releaseRepo": "KomaVault",
-      "maintenanceMode": false,
+      "maintenanceMode": true,
       "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
       "notice": {
-        "enabled": false,
+        "enabled": true,
         "title": "Yomi Reader Update",
         "message": "New reader domain resolvers have been refreshed.",
-        "severity": "update",
+        "severity": "warning",
         "actionUrl": "https://debnathrahul18182112-lab.github.io/Hikari-Deck/"
       },
       "featureFlags": {
