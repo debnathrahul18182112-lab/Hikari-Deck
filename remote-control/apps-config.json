@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T20:10:26Z",
+  "updatedAt": "2026-12-13T20:10:37Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -105,7 +105,7 @@
       "name": "Kana (KomaTL)",
       "sourceRepo": "KomaTL",
       "releaseRepo": "KomaTL",
-      "maintenanceMode": true,
+      "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
       "noticeBanner": {
         "enabled": false,
