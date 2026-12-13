@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13T19:06:45.738Z",
+  "updatedBy": "Eclipse Core",
+  "apps": {
+    "akari": {
+      "id": "akari",
+      "name": "AKARI",
+      "sourceRepo": "AKARI",
+      "releaseRepo": "AKARI-RELEASE",
+      "maintenanceMode": false,
+      "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
+      "notice": {
+        "enabled": false,
+        "title": "AKARI Update Available",
+        "message": "A new build is live on HikariDeck with faster streaming and stability fixes.",
+        "severity": "update",
+        "actionUrl": "https://debnathrahul18182112-lab.github.io/Hikari-Deck/"
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": true,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#8B5CF6",
+        "api_base_url": "https://api.example.com/akari",
+        "ai_models": "gemini-2.5-flash,gemini-2.5-pro"
+      },
+      "labsModules": []
+    },
+    "auraplay": {
+      "id": "auraplay",
+      "name": "AuraPlay",
+      "sourceRepo": "AURA-PLAY",
+      "releaseRepo": "AURA-PLAY-RELEASE",
+      "maintenanceMode": false,
+      "maintenanceMessage": "AuraPlay media relays are currently under maintenance.",
+      "notice": {
+        "enabled": false,
+        "title": "AuraPlay Notice",
+        "message": "Audio engine optimizations are rolling out in the latest release.",
+        "severity": "info",
+        "actionUrl": "https://debnathrahul18182112-lab.github.io/Hikari-Deck/"
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": false,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#22D3EE",
+        "stream_mirrors": "mirror1.example.com,mirror2.example.com"
+      },
+      "labsModules": []
+    },
+    "komatrack": {
+      "id": "komatrack",
+      "name": "KomaTrack",
+      "sourceRepo": "KomaTrack",
+      "releaseRepo": "KomaTrack",
+      "maintenanceMode": false,
+      "maintenanceMessage": "KomaTrack sync is temporarily paused for maintenance.",
+      "notice": {
+        "enabled": false,
+        "title": "KomaTrack Sync",
+        "message": "Tracker metadata sync has been updated.",
+        "severity": "info",
+        "actionUrl": ""
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": true,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#6366F1",
+        "tracker_endpoints": "https://graphql.anilist.co,https://api.jikan.moe/v4"
+      },
+      "labsModules": []
+    },
+    "yomi": {
+      "id": "yomi",
+      "name": "Yomi (KomaVault)",
+      "sourceRepo": "KomaVault",
+      "releaseRepo": "KomaVault",
+      "maintenanceMode": false,
+      "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
+      "notice": {
+        "enabled": false,
+        "title": "Yomi Reader Update",
+        "message": "New reader domain resolvers have been refreshed.",
+        "severity": "update",
+        "actionUrl": "https://debnathrahul18182112-lab.github.io/Hikari-Deck/"
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": false,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#A855F7",
+        "reader_domains": "reader.example.org,mirror.example.org"
+      },
+      "labsModules": []
+    },
+    "kana": {
+      "id": "kana",
+      "name": "Kana (KomaTL)",
+      "sourceRepo": "KomaTL",
+      "releaseRepo": "KomaTL",
+      "maintenanceMode": false,
+      "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
+      "notice": {
+        "enabled": false,
+        "title": "Translation Engine Notice",
+        "message": "OCR and translation fallback models have been refreshed.",
+        "severity": "info",
+        "actionUrl": ""
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": true,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#EC4899",
+        "ai_models": "gemini-2.5-flash,gemini-2.0-flash-lite"
+      },
+      "labsModules": []
+    },
+    "hypershield": {
+      "id": "hypershield",
+      "name": "HyperShield",
+      "sourceRepo": "HyperShield",
+      "releaseRepo": "HyperShield",
+      "maintenanceMode": false,
+      "maintenanceMessage": "HyperShield protection definitions are being updated.",
+      "notice": {
+        "enabled": false,
+        "title": "Security Definitions Updated",
+        "message": "Latest filter rules and telemetry protections are active.",
+        "severity": "info",
+        "actionUrl": ""
+      },
+      "featureFlags": {
+        "show_labs_tab": false,
+        "enable_ai_fallback": false,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#10B981",
+        "blocklist_sources": "https://filters.example.net/core.txt"
+      },
+      "labsModules": []
+    },
+    "secretnote": {
+      "id": "secretnote",
+      "name": "SecretNote",
+      "sourceRepo": "Secret-Note",
+      "releaseRepo": "Secret-Note",
+      "maintenanceMode": false,
+      "maintenanceMessage": "SecretNote vault services are temporarily under maintenance.",
+      "notice": {
+        "enabled": false,
+        "title": "Vault Backup Reminder",
+        "message": "Remember to export your encrypted backup before major upgrades.",
+        "severity": "warning",
+        "actionUrl": ""
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": false,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#F59E0B",
+        "encryption_profile": "AES-256-GCM"
+      },
+      "labsModules": []
+    },
+    "cstudio": {
+      "id": "cstudio",
+      "name": "C Studio",
+      "sourceRepo": "C-compiler-",
+      "releaseRepo": "C-compiler-",
+      "maintenanceMode": false,
+      "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
+      "notice": {
+        "enabled": false,
+        "title": "Toolchain Notice",
+        "message": "Updated standard headers and compiler snippets are ready.",
+        "severity": "info",
+        "actionUrl": ""
+      },
+      "featureFlags": {
+        "show_labs_tab": true,
+        "enable_ai_fallback": true,
+        "enable_beta_ui": false
+      },
+      "variables": {
+        "primary_accent": "#38BDF8",
+        "default_compiler_flags": "-Wall,-Wextra,-O2,-std=c17"
+      },
+      "labsModules": []
+    }
+  }
+}
