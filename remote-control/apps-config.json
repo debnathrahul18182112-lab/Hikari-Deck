@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T19:15:47Z",
+  "updatedAt": "2026-12-13T19:34:52Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -89,7 +89,16 @@
         "enable_beta_ui": false
       },
       "remoteVariables": {},
-      "dynamicModules": []
+      "dynamicModules": [
+        {
+          "id": "chapter-eta",
+          "title": "Chapter ETA Calculator",
+          "description": "Calculator Total Time Reading Manga Chapters.",
+          "enabled": true,
+          "mode": "inline_html",
+          "content": "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\nbody{background:#09090B;color:#F4F4F5;font-family:sans-serif;padding:20px;margin:0}\n.card{background:#16161E;border:1px solid #27272A;border-radius:16px;padding:18px}\nh2{margin:0 0 12px;color:#22D3EE;font-size:18px}\nlabel{display:block;font-size:12px;color:#A1A1AA;margin:10px 0 4px}\ninput{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #3F3F46;background:#09090B;color:#fff;font-size:15px}\n.res{margin-top:16px;padding:14px;border-radius:12px;background:#8B5CF622;border:1px solid #8B5CF655;font-size:16px;font-weight:700;text-align:center}\n<\/style><\/head><body><div class=\"card\"><h2>Manga Binge Calculator<\/h2>\n<label>Remaining Chapters<\/label><input id=\"c\" type=\"number\" value=\"50\" oninput=\"calc()\">\n<label>Minutes per Chapter<\/label><input id=\"m\" type=\"number\" value=\"4\" oninput=\"calc()\">\n<div class=\"res\" id=\"out\">3h 20m total<\/div><\/div><script>\nfunction calc(){var t=(+c.value||0)*(+m.value||0);out.textContent=Math.floor(t\/60)+'h '+(t%60)+'m total';}\n<\/script><\/body><\/html>"
+        }
+      ]
     },
     "kana": {
       "id": "kana",
