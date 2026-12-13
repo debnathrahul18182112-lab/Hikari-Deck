@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T19:15:05.762Z",
+  "updatedAt": "2026-12-13T19:15:47Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -10,7 +10,7 @@
       "releaseRepo": "AKARI-RELEASE",
       "maintenanceMode": false,
       "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -22,8 +22,8 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "auraplay": {
       "id": "auraplay",
@@ -32,7 +32,7 @@
       "releaseRepo": "AURA-PLAY-RELEASE",
       "maintenanceMode": false,
       "maintenanceMessage": "AuraPlay media relays are currently under maintenance.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -44,8 +44,8 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "komatrack": {
       "id": "komatrack",
@@ -54,7 +54,7 @@
       "releaseRepo": "KomaTrack",
       "maintenanceMode": false,
       "maintenanceMessage": "KomaTrack sync is temporarily paused for maintenance.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -66,8 +66,8 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "yomi": {
       "id": "yomi",
@@ -76,7 +76,7 @@
       "releaseRepo": "KomaVault",
       "maintenanceMode": false,
       "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -88,8 +88,8 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "kana": {
       "id": "kana",
@@ -98,7 +98,7 @@
       "releaseRepo": "KomaTL",
       "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -110,8 +110,8 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "hypershield": {
       "id": "hypershield",
@@ -120,7 +120,7 @@
       "releaseRepo": "HyperShield",
       "maintenanceMode": false,
       "maintenanceMessage": "HyperShield protection definitions are being updated.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -132,8 +132,8 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "secretnote": {
       "id": "secretnote",
@@ -142,7 +142,7 @@
       "releaseRepo": "Secret-Note",
       "maintenanceMode": false,
       "maintenanceMessage": "SecretNote vault services are temporarily under maintenance.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -154,8 +154,8 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "cstudio": {
       "id": "cstudio",
@@ -164,7 +164,7 @@
       "releaseRepo": "C-compiler-",
       "maintenanceMode": false,
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -176,8 +176,8 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     }
   }
 }
