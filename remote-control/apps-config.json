@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T20:23:37Z",
+  "updatedAt": "2026-12-13T20:51:11Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -108,18 +108,24 @@
       "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
       "noticeBanner": {
-        "enabled": false,
+        "enabled": true,
         "title": "",
         "message": "",
-        "severity": "info",
+        "severity": "update",
         "actionUrl": ""
       },
       "featureFlags": {
         "show_labs_tab": true,
         "enable_ai_fallback": true,
-        "enable_beta_ui": false
+        "enable_beta_ui": false,
+        "enable_fast_sync": true,
+        "​auto_retry_empty_ocr_pages": true,
+        "​rolling_context_enabled": true
       },
-      "remoteVariables": {},
+      "remoteVariables": {
+        "​context_window_pages": "3",
+        "default_pronoun_rules": "Strictly preserve Japanese pronouns and speaker POV: 俺\/僕 = male I, 私\/あたし = I, 俺達\/私達 = we, お前\/君 = you, 彼 = he, 彼女 = she. Use Previous Page Context and Character Glossary to resolve omitted subjects; never swap he\/she or I\/we."
+      },
       "dynamicModules": []
     },
     "hypershield": {
