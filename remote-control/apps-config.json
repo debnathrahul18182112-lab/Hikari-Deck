@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T11:15:29Z",
+  "updatedAt": "2026-12-15T21:10:03Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -201,9 +201,16 @@
       "featureFlags": {
         "show_labs_tab": true,
         "enable_ai_fallback": true,
-        "enable_beta_ui": false
+        "enable_beta_ui": false,
+        "​ai_fixer_enabled": false,
+        "​online_gcc_fallback": false,
+        "​obsidian_theme_enabled": true
       },
-      "remoteVariables": {},
+      "remoteVariables": {
+        "​default_theme": "obsidian_blue",
+        "​offline_max_steps": "500000",
+        "​offline_timeout_ms": "5000"
+      },
       "dynamicModules": []
     }
   }
