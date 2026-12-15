@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T22:13:10Z",
+  "updatedAt": "2026-12-15T22:19:14.090Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -8,10 +8,12 @@
       "name": "AKARI",
       "sourceRepo": "AKARI",
       "releaseRepo": "AKARI-RELEASE",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AKARI\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/AKARI/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -23,18 +25,20 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "auraplay": {
       "id": "auraplay",
       "name": "AuraPlay",
       "sourceRepo": "AURA-PLAY",
       "releaseRepo": "AURA-PLAY-RELEASE",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AURA-PLAY\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/AURA-PLAY/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AuraPlay media relays are currently under maintenance.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -46,18 +50,20 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "komatrack": {
       "id": "komatrack",
       "name": "KomaTrack",
       "sourceRepo": "KomaTrack",
       "releaseRepo": "KomaTrack",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTrack\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaTrack/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "KomaTrack sync is temporarily paused for maintenance.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -69,18 +75,20 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "yomi": {
       "id": "yomi",
       "name": "Yomi (KomaVault)",
       "sourceRepo": "KomaVault",
       "releaseRepo": "KomaVault",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaVault\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaVault/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -92,31 +100,24 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": [
-        {
-          "id": "chapter-eta",
-          "title": "Chapter ETA Calculator",
-          "description": "Calculator Total Time Reading Manga Chapters.",
-          "enabled": true,
-          "mode": "inline_html",
-          "content": "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\nbody{background:#09090B;color:#F4F4F5;font-family:sans-serif;padding:20px;margin:0}\n.card{background:#16161E;border:1px solid #27272A;border-radius:16px;padding:18px}\nh2{margin:0 0 12px;color:#22D3EE;font-size:18px}\nlabel{display:block;font-size:12px;color:#A1A1AA;margin:10px 0 4px}\ninput{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #3F3F46;background:#09090B;color:#fff;font-size:15px}\n.res{margin-top:16px;padding:14px;border-radius:12px;background:#8B5CF622;border:1px solid #8B5CF655;font-size:16px;font-weight:700;text-align:center}\n<\/style><\/head><body><div class=\"card\"><h2>Manga Binge Calculator<\/h2>\n<label>Remaining Chapters<\/label><input id=\"c\" type=\"number\" value=\"50\" oninput=\"calc()\">\n<label>Minutes per Chapter<\/label><input id=\"m\" type=\"number\" value=\"4\" oninput=\"calc()\">\n<div class=\"res\" id=\"out\">3h 20m total<\/div><\/div><script>\nfunction calc(){var t=(+c.value||0)*(+m.value||0);out.textContent=Math.floor(t\/60)+'h '+(t%60)+'m total';}\n<\/script><\/body><\/html>"
-        }
-      ]
+      "variables": {},
+      "labsModules": []
     },
     "kana": {
       "id": "kana",
       "name": "Kana (KomaTL)",
       "sourceRepo": "KomaTL",
       "releaseRepo": "KomaTL",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTL\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaTL/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
-      "noticeBanner": {
-        "enabled": true,
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
+        "enabled": false,
         "title": "",
         "message": "",
-        "severity": "update",
+        "severity": "info",
         "actionUrl": ""
       },
       "featureFlags": {
@@ -129,23 +130,20 @@
         "​hd_image_enhancer_enabled": true,
         "​realesrgan_ai_upscaler_enabled": true
       },
-      "remoteVariables": {
-        "​context_window_pages": "3",
-        "default_pronoun_rules": "Strictly preserve Japanese pronouns and speaker POV: 俺\/僕 = male I, 私\/あたし = I, 俺達\/私達 = we, お前\/君 = you, 彼 = he, 彼女 = she. Use Previous Page Context and Character Glossary to resolve omitted subjects; never swap he\/she or I\/we.",
-        "​enhancer_max_dim": "3840",
-        "​esrgan_onnx_url": "https:\/\/huggingface.co\/Heliosoph\/realesrgan-onnx\/resolve\/main\/realesr-general-x4v3.onnx"
-      },
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "hypershield": {
       "id": "hypershield",
       "name": "HyperShield",
       "sourceRepo": "HyperShield",
       "releaseRepo": "HyperShield",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/HyperShield\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/HyperShield/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "HyperShield protection definitions are being updated.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -157,18 +155,20 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "secretnote": {
       "id": "secretnote",
       "name": "SecretNote",
       "sourceRepo": "Secret-Note",
       "releaseRepo": "Secret-Note",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/Secret-Note\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/Secret-Note/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "SecretNote vault services are temporarily under maintenance.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -180,22 +180,24 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "remoteVariables": {},
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     },
     "cstudio": {
       "id": "cstudio",
       "name": "C Studio",
       "sourceRepo": "C-compiler-",
       "releaseRepo": "C-compiler-",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/C-compiler-\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/C-compiler-/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
-      "noticeBanner": {
+      "minVersionCode": null,
+      "updateUrl": "",
+      "notice": {
         "enabled": false,
-        "title": "New Version",
-        "message": "New Version Available in C Studio ",
-        "severity": "update",
+        "title": "",
+        "message": "",
+        "severity": "info",
         "actionUrl": ""
       },
       "featureFlags": {
@@ -206,12 +208,8 @@
         "​online_gcc_fallback": false,
         "​obsidian_theme_enabled": true
       },
-      "remoteVariables": {
-        "​default_theme": "obsidian_blue",
-        "​offline_max_steps": "500000",
-        "​offline_timeout_ms": "5000"
-      },
-      "dynamicModules": []
+      "variables": {},
+      "labsModules": []
     }
   }
 }
