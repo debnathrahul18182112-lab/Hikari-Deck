@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T21:43:32Z",
+  "updatedAt": "2026-12-15T21:43:54Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -189,7 +189,7 @@
       "sourceRepo": "C-compiler-",
       "releaseRepo": "C-compiler-",
       "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/C-compiler-\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
-      "maintenanceMode": true,
+      "maintenanceMode": false,
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
       "noticeBanner": {
         "enabled": false,
