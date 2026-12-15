@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T10:35:17Z",
+  "updatedAt": "2026-12-15T11:15:29Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -126,12 +126,14 @@
         "enable_fast_sync": true,
         "​auto_retry_empty_ocr_pages": true,
         "​rolling_context_enabled": true,
-        "​hd_image_enhancer_enabled": true
+        "​hd_image_enhancer_enabled": true,
+        "​realesrgan_ai_upscaler_enabled": true
       },
       "remoteVariables": {
         "​context_window_pages": "3",
         "default_pronoun_rules": "Strictly preserve Japanese pronouns and speaker POV: 俺\/僕 = male I, 私\/あたし = I, 俺達\/私達 = we, お前\/君 = you, 彼 = he, 彼女 = she. Use Previous Page Context and Character Glossary to resolve omitted subjects; never swap he\/she or I\/we.",
-        "​enhancer_max_dim": "3840"
+        "​enhancer_max_dim": "3840",
+        "​esrgan_onnx_url": "https:\/\/huggingface.co\/Heliosoph\/realesrgan-onnx\/resolve\/main\/realesr-general-x4v3.onnx"
       },
       "dynamicModules": []
     },
