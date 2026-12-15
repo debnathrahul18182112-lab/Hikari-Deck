@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T21:10:03Z",
+  "updatedAt": "2026-12-15T21:43:03Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -193,9 +193,9 @@
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
       "noticeBanner": {
         "enabled": false,
-        "title": "",
-        "message": "",
-        "severity": "info",
+        "title": "New Version",
+        "message": "New Version Available in C Studio ",
+        "severity": "update",
         "actionUrl": ""
       },
       "featureFlags": {
