@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T08:26:30Z",
+  "updatedAt": "2026-12-15T08:27:06Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -110,11 +110,11 @@
       "sourceRepo": "KomaTL",
       "releaseRepo": "KomaTL",
       "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTL\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
-      "maintenanceMode": true,
+      "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
       "noticeBanner": {
         "enabled": true,
-        "title": "",
+        "title": "fahhh",
         "message": "",
         "severity": "update",
         "actionUrl": ""
