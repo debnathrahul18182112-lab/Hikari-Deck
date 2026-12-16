@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T22:19:14.090Z",
+  "updatedAt": "2026-12-16T15:59:21Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -8,12 +8,10 @@
       "name": "AKARI",
       "sourceRepo": "AKARI",
       "releaseRepo": "AKARI-RELEASE",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/AKARI/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AKARI\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -25,20 +23,18 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "auraplay": {
       "id": "auraplay",
       "name": "AuraPlay",
       "sourceRepo": "AURA-PLAY",
       "releaseRepo": "AURA-PLAY-RELEASE",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/AURA-PLAY/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AURA-PLAY\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AuraPlay media relays are currently under maintenance.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -50,20 +46,18 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "komatrack": {
       "id": "komatrack",
       "name": "KomaTrack",
       "sourceRepo": "KomaTrack",
       "releaseRepo": "KomaTrack",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaTrack/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTrack\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "KomaTrack sync is temporarily paused for maintenance.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -75,20 +69,18 @@
         "enable_ai_fallback": true,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "yomi": {
       "id": "yomi",
       "name": "Yomi (KomaVault)",
       "sourceRepo": "KomaVault",
       "releaseRepo": "KomaVault",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaVault/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaVault\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -100,20 +92,20 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {
+        "updateurl": "https:\/\/github.com\/eclipse-lab-dev\/KomaVault\/releases\/latest\/download\/Yomi-latest.apk"
+      },
+      "dynamicModules": []
     },
     "kana": {
       "id": "kana",
       "name": "Kana (KomaTL)",
       "sourceRepo": "KomaTL",
       "releaseRepo": "KomaTL",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/KomaTL/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTL\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -130,20 +122,18 @@
         "​hd_image_enhancer_enabled": true,
         "​realesrgan_ai_upscaler_enabled": true
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "hypershield": {
       "id": "hypershield",
       "name": "HyperShield",
       "sourceRepo": "HyperShield",
       "releaseRepo": "HyperShield",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/HyperShield/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/HyperShield\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "HyperShield protection definitions are being updated.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -155,20 +145,18 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "secretnote": {
       "id": "secretnote",
       "name": "SecretNote",
       "sourceRepo": "Secret-Note",
       "releaseRepo": "Secret-Note",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/Secret-Note/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/Secret-Note\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "SecretNote vault services are temporarily under maintenance.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -180,20 +168,18 @@
         "enable_ai_fallback": false,
         "enable_beta_ui": false
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     },
     "cstudio": {
       "id": "cstudio",
       "name": "C Studio",
       "sourceRepo": "C-compiler-",
       "releaseRepo": "C-compiler-",
-      "iconUrl": "https://raw.githubusercontent.com/debnathrahul18182112-lab/C-compiler-/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/C-compiler-\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
-      "minVersionCode": null,
-      "updateUrl": "",
-      "notice": {
+      "noticeBanner": {
         "enabled": false,
         "title": "",
         "message": "",
@@ -208,8 +194,8 @@
         "​online_gcc_fallback": false,
         "​obsidian_theme_enabled": true
       },
-      "variables": {},
-      "labsModules": []
+      "remoteVariables": {},
+      "dynamicModules": []
     }
   }
 }
