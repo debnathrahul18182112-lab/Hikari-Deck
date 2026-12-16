@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T17:02:59Z",
+  "updatedAt": "2026-12-16T17:59:21Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
       "id": "akari",
       "name": "AKARI",
       "sourceRepo": "AKARI",
-      "releaseRepo": "AKARI-RELEASE",
+      "releaseRepo": "AKARI",
       "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AKARI\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
@@ -54,7 +54,7 @@
       "name": "KomaTrack",
       "sourceRepo": "KomaTrack",
       "releaseRepo": "KomaTrack",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTrack\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/KomaTrack\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "KomaTrack sync is temporarily paused for maintenance.",
       "noticeBanner": {
