@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T18:03:55Z",
+  "updatedAt": "2026-12-16T18:07:09Z",
   "updatedBy": "Eclipse Core",
   "apps": {
     "akari": {
@@ -8,7 +8,7 @@
       "name": "AKARI",
       "sourceRepo": "AKARI",
       "releaseRepo": "AKARI",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AKARI\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/AKARI\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AKARI services are undergoing scheduled maintenance. Please check back shortly.",
       "noticeBanner": {
@@ -30,8 +30,8 @@
       "id": "auraplay",
       "name": "AuraPlay",
       "sourceRepo": "AURA-PLAY",
-      "releaseRepo": "AURA-PLAY-RELEASE",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/AURA-PLAY\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "releaseRepo": "AURA-PLAY",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/AURA-PLAY\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "AuraPlay media relays are currently under maintenance.",
       "noticeBanner": {
@@ -77,7 +77,7 @@
       "name": "Yomi (KomaVault)",
       "sourceRepo": "KomaVault",
       "releaseRepo": "KomaVault",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaVault\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/KomaVault\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Yomi catalog resolvers are temporarily offline for maintenance.",
       "noticeBanner": {
@@ -102,7 +102,7 @@
       "name": "Kana (KomaTL)",
       "sourceRepo": "KomaTL",
       "releaseRepo": "KomaTL",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/KomaTL\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/KomaTL\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "Kana translation endpoints are currently under maintenance.",
       "noticeBanner": {
@@ -130,7 +130,7 @@
       "name": "HyperShield",
       "sourceRepo": "HyperShield",
       "releaseRepo": "HyperShield",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/HyperShield\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/HyperShield\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "HyperShield protection definitions are being updated.",
       "noticeBanner": {
@@ -153,7 +153,7 @@
       "name": "SecretNote",
       "sourceRepo": "Secret-Note",
       "releaseRepo": "Secret-Note",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/Secret-Note\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/Secret-Note\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "SecretNote vault services are temporarily under maintenance.",
       "noticeBanner": {
@@ -176,7 +176,7 @@
       "name": "C Studio",
       "sourceRepo": "C-compiler-",
       "releaseRepo": "C-compiler-",
-      "iconUrl": "https:\/\/raw.githubusercontent.com\/debnathrahul18182112-lab\/C-compiler-\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
+      "iconUrl": "https:\/\/raw.githubusercontent.com\/eclipse-lab-dev\/C-compiler-\/main\/app\/src\/main\/res\/mipmap-xxxhdpi\/ic_launcher.png",
       "maintenanceMode": false,
       "maintenanceMessage": "C Studio remote toolchain resources are temporarily unavailable.",
       "noticeBanner": {
